@@ -463,16 +463,16 @@ impl AcrDevelopWorkspace {
             AcrTool::Hand => {}
             AcrTool::Eyedropper => {
                 let mut wb = WbEyedropperTool::new(size);
-                craft::ui::canvas::ToolHost::new().cancel(ctx, canvas, &mut wb, reason);
+                let _ = craft::ui::canvas::ToolHost::new().cancel(ctx, canvas, &mut wb, reason);
             }
             AcrTool::Zoom => {
                 if let Some(zoom) = self.zoom_tool.as_mut() {
-                    craft::ui::canvas::ToolHost::new().cancel(ctx, canvas, zoom, reason);
+                    let _ = craft::ui::canvas::ToolHost::new().cancel(ctx, canvas, zoom, reason);
                 }
             }
             AcrTool::Sampler => {
                 let mut pass = self.sampler_tool.pass(&self.samplers, size);
-                craft::ui::canvas::ToolHost::new().cancel(ctx, canvas, &mut pass, reason);
+                let _ = craft::ui::canvas::ToolHost::new().cancel(ctx, canvas, &mut pass, reason);
             }
         }
     }

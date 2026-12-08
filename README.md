@@ -1,7 +1,7 @@
 # PhotoCraft-Spektrafilm
 
 > **定制整合版 · Custom Combined Edition** (`custom-combined`)
-> 基于最新上游 **[storytold/photocraft](https://github.com/storytold/photocraft)**（v0.23.1+，`856f865cf`），源码级集成 **SpektraFilm 光谱胶片暗房工作台**（`crates/spektra-core` + SpektraLab 三栏暗房 UI）、**PR #4811 Content Edges 内容边缘吸附补丁**，并补全 **简体中文 (`zh-hans`) 全量汉化**（`1700/1700` + 右键菜单与路径弹窗全覆盖）。
+> 基于最新上游 **[storytold/photocraft](https://github.com/storytold/photocraft)**（`v0.24.3`，`618d1b938`），源码级集成 **SpektraFilm 光谱胶片暗房工作台**（`crates/spektra-core` + SpektraLab 三栏暗房 UI）、**Photoshop ACR 风格 RAW 显影工作台**、**PR #4811 Content Edges 内容边缘吸附补丁**，并补全 **简体中文 (`zh-hans`) 全量汉化**（`2322/2322`，100.00% 覆盖）。
 
 - **License / 许可证**：由于静态集成了 GPL-3.0-or-later 的 `crates/spektra-core/` 与衍生自 [SpektraLab](https://github.com/JamesQiu2005/SpektraLab) 的暗房 UI/胶片盒封面，**本整合仓库及所有二进制分发产物整体依据 [GPL-3.0-or-later](LICENSE-GPLv3) 发布**（PhotoCraft 原有代码保留其 [MIT](LICENSE-MIT) / [Apache-2.0](LICENSE-APACHE) 许可声明，光谱 profile 数据遵循 CC BY-SA 4.0；完整声明见 [NOTICE](NOTICE)、[ATTRIBUTION.md](ATTRIBUTION.md) 与 [packaging/spektra/GPL-COMPLIANCE.md](packaging/spektra/GPL-COMPLIANCE.md)）。
 - **Upstream Credits / 上游致谢**：
@@ -19,7 +19,7 @@
 2. **PR #4811 Content Edges 内容边缘吸附**
    - 裁剪框支持对齐画布内图层内容边界（`crates/ui-egui/src/canvas/snap_ui.rs`）。
 3. **简体中文全量汉化归档 (`zh-hans`)**
-   - 包含 `storytold/craft-i18n@6ccdd32c` 上游主干与针对 PhotoCraft 全界面及右键画布/路径菜单、弹窗的完整简体中文补丁与修正记录，存档于 [`packaging/spektra/i18n/zh-hans-photocraft-additions.tsv`](packaging/spektra/i18n/zh-hans-photocraft-additions.tsv)。
+   - 包含 `storytold/craft-i18n@f3f8ba88` 上游主干与针对 PhotoCraft 全界面及右键画布/路径菜单、弹窗的完整简体中文补丁与修正记录，存档于 [`packaging/spektra/i18n/zh-hans-photocraft-additions.tsv`](packaging/spektra/i18n/zh-hans-photocraft-additions.tsv)。
 4. **Windows 独立便携启动器**
    - 源码与图标位于 [`packaging/spektra/launcher/`](packaging/spektra/launcher/) 与 [`packaging/spektra/icon/`](packaging/spektra/icon/)（自动设置窗口标题与 `PHOTOCRAFT_BRAND_MARK=spektra`）。
 
@@ -28,12 +28,12 @@
 ```bash
 # 1. 准备 craft-i18n 与 craft-fonts（嵌入全套多语言界面与 CJK/Unicode 字体）
 git clone https://github.com/storytold/craft-i18n.git ../craft-i18n
-git -C ../craft-i18n checkout 6ccdd32c58ccbe6f278ff3e534be003b1689805b
+git -C ../craft-i18n checkout f3f8ba88c33850af2dfe6674c0f700c4e3be299a
 # 将 packaging/spektra/i18n/zh-hans-photocraft-additions.tsv 中的译文合并至 ../craft-i18n/locales/zh-hans/photocraft.tsv
-# （并移除注释头列出的 13 条英文自覆盖行）
+# （并移除注释头列出的英文自覆盖行）
 
 git clone https://github.com/storytold/craft-fonts.git ../craft-fonts
-git -C ../craft-fonts checkout cc9269cd8d8258785dac603fba3122e5d2556795
+git -C ../craft-fonts checkout a47c57f4325656580517b601d8c5437812080725
 
 # 2. 编译 Release 二进制（GUI + CLI）
 CRAFT_I18N_DIR="$(realpath ../craft-i18n)" CRAFT_I18N_REQUIRED=1 \

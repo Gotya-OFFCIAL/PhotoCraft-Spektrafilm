@@ -1,9 +1,8 @@
 # Simplified Chinese (zh-hans) UI translation additions & fixes for PhotoCraft-Spektrafilm.
-# Base upstream storytold/craft-i18n commit: 6ccdd32c58ccbe6f278ff3e534be003b1689805b
+# Base upstream storytold/craft-i18n commit: f3f8ba88c33850af2dfe6674c0f700c4e3be299a
 # Columns: context <TAB> English source text <TAB> translation
 #
-# Note: Remove these 13 broken English self-overrides from upstream locales/zh-hans/photocraft.tsv
-# so PhotoCraft falls back to the existing Chinese translations in locales/zh-hans/common.tsv:
+# Note: Removed 13 broken overrides from upstream locales/zh-hans/photocraft.tsv:
 #   REMOVE: \t(none)
 #   REMOVE: \tAuthor
 #   REMOVE: \tCompare
@@ -18,109 +17,207 @@
 #   REMOVE: \tThickness
 #   REMOVE: \tUnsharp Mask
 #
+	%	%
+	% of height	高度百分比
+	% of width	宽度百分比
 	16 Bit	16 位
+	16 Bits	16 位
+	16bit	16 位
+	24bit	24 位
 	32 Bit	32 位
+	32 Bits	32 位
 	32-bit Preview Options	32 位预览选项
+	32bit	32 位
+	3DLUT File	3DLUT 文件
 	8 Bit	8 位
+	8 Bits	8 位
 	A command was canceled or stopped during batch processing. Continue with the next file or stop?	批处理期间有命令被取消或停止。是否继续处理下一个文件，还是停止？
 	A custom shape is placed from its preset	从预设放置自定形状
 	A file is still being placed; try again when it has finished.	文件仍在置入中；请等待完成后重试。
+	Abstract	抽象
+	Abstract Profile	抽象配置文件
 	Action playback failed: {error}	动作回放失败：{error}
 	Actual Color	实际颜色
+	Actual Size uses Screen Resolution because the display's physical size is unavailable	由于无法获取显示器的物理尺寸，实际大小将使用屏幕分辨率
+	Actual Size uses the display's physical resolution	实际大小将使用显示器的物理分辨率
 	Adaptive Wide Angle	自适应广角
 	Add Anchor Point	添加锚点
+	Add Frame to Layer	为图层添加框架
 	Add Noise	添加杂色
 	Add Path to Selection	将路径添加到选区
+	Add Pin	添加控制点
+	Add Transparency Mask	添加透明蒙版
 	Add Variable	添加变量
 	Add artboard	添加画板
+	Add from device	从设备添加
+	Add image	添加图像
+	Add or generate images	添加或生成图像
 	Add the files to load	添加要载入的文件
 	Add to Selection	添加到选区
+	Add to brushed area	添加到画笔涂抹区域
+	Add to mask areas to apply adjustment to more of the image	添加到蒙版区域以将调整应用到更多图像区域
 	Added swatch {name}	已添加色板 {name}
+	Adjust spacing to fit	调整间距以适应
+	Adjust the degree of diffusion	调整扩散程度
 	Adjustment	调整
 	Adjustment Composite	调整合成
+	Adjustment:	调整：
 	Adobe RGB (1998)	Adobe RGB (1998)
 	Adwaita (Dark)	Adwaita（深色）
 	Adwaita (Light)	Adwaita（浅色）
 	Align Edges	对齐边缘
+	Align Layers to Selection	将图层与选区对齐
 	Align To:	对齐到：
 	Align:	对齐：
+	All Paths	所有路径
 	All Tools	所有工具
 	All Visible Layers	所有可见图层
 	All open documents	所有打开的文档
 	Allows rotation and scaling of selection	允许旋转和缩放选区
+	Alternate patterns	交替图案
+	Always use Pressure for Opacity. When off, Brush Preset controls pressure	始终使用压力控制不透明度。关闭时，由画笔预设控制压力
 	Always use Pressure for Size. When off, Brush Preset controls pressure	始终使用压力控制大小；关闭时由画笔预设控制压力
+	Always use sidecar XMP files	始终使用附属 XMP 文件
 	Angle and roundness	角度与圆度
+	Angle from path	沿路径角度
 	Angled Strokes	成角的线条
 	Answer the open import question first, then import this file again.	请先回答打开的导入询问，然后再重新导入此文件。
+	Answer the open question first, then delete the group again.	请先回答当前打开的确认提示，然后再删除该组。
+	Answer the open question first, then delete the tool preset again.	请先回答当前打开的确认提示，然后再删除该工具预设。
 	Answer the open question first.	请先回答当前打开的询问。
 	Anti-alias brush application	画笔应用启用消除锯齿
 	Apply Image	应用图像
 	Apply Layer Comp	应用图层复合
 	Apply the removal	应用移除
 	Apply to All	全部应用
+	Apply to object	应用到对象
+	Applying abstract profiles is not supported yet: {name} was not applied, the layer keeps its LUT.	暂不支持应用抽象配置文件：未应用 {name}，图层保留其现有 LUT。
+	Applying device link profiles is not supported yet: {name} was not applied, the layer keeps its LUT.	暂不支持应用设备链接配置文件：未应用 {name}，图层保留其现有 LUT。
+	Arabic	阿拉伯语
 	Arc Lower	下弧
 	Arc Upper	上弧
 	Arch	拱形
 	Are you sure you want to delete all notes?	确定要删除所有注释吗？
 	Arrange Panels	排列面板
+	Artboard Content Only	仅画板内容
+	Artboard Names	画板名称
 	Artboard from Group	从组创建画板
 	Artboard from Layers	从图层创建画板
+	As Typed	按输入原样
 	As:	作为：
 	Assign Profile	指定配置文件
+	Audio Track	音轨
 	Author Title	作者头衔
+	Auto Refresh	自动刷新
 	Auto Scale Image	自动缩放图像
 	Auto spacing	自动间距
 	Auto-Align Layers	自动对齐图层
 	Auto-Blend Layers	自动混合图层
+	BGR	BGR
 	BMP	BMP
 	Back	返回
 	Backend: {backend} ({type})	后端：{backend}（{type}）
 	Bamboo	竹影
 	Bas Relief	基底凸现
+	Batch finished with errors.	批处理已完成，但存在错误。
+	Batch finished with errors. Check the error log.	批处理已完成，但存在错误。请检查错误日志。
+	Batch finished, but the error log could not be saved.	批处理已完成，但无法保存错误日志。
 	Batch preview	批处理预览
+	Bengali	孟加拉语
+	Bit Depth	位深度
 	Black Color	黑色
 	Blend Images Together	将图像混合在一起
+	Blend Text Colors Using Gamma	用灰度系数混合文本颜色
 	Bloat	膨胀
+	Blue Filter	蓝色滤镜
 	Blur Pins	模糊图钉
 	Bold Italic	粗斜体
+	Bottom align text	底对齐文本
 	Box Blur	方框模糊
 	Breeze Dark	Breeze（深色）
 	Breeze Light	Breeze（浅色）
+	Brick Fill	砖形填充
+	Bright Highlights	明亮高光
+	Brightness randomness	亮度随机性
+	Brush Leash	画笔牵引线
+	Brush Leash Color	画笔牵引线颜色
+	Brush Leash Color:	画笔牵引线颜色：
 	Brush Preset	画笔预设
+	Brush Preview Color	画笔预览颜色
+	Brush Tip Outline	画笔笔尖轮廓
 	Brush tips	画笔笔尖
+	Brushed area	画笔涂抹区域
+	Bulgarian	保加利亚语
+	Byte Order	字节顺序
 	CMYK 16 bit	CMYK 16 位
 	CPU Rendering	CPU 渲染
+	CSV (*.CSV)	CSV (*.CSV)
 	Calculating…	正在计算…
 	Calculations	计算
 	Cancel any current edits	取消当前编辑
 	Cancel current crop operation	取消当前裁剪操作
 	Cancel transform	取消变换
 	Cancelled placing {name}	已取消置入 {name}
+	Cannot erase to history because the source history state has no matching layer.	无法擦除到历史记录，因为源历史状态中没有匹配的图层。
+	Canvas Extension	画布扩展
+	Canvas Extension Color	画布扩展颜色
 	Canvas Size	画布大小
 	Canvas menu	画布菜单
+	Catalan	加泰罗尼亚语
 	Chalk & Charcoal	粉笔和炭笔
+	Changes all layers below. Click to change only the layer below.	更改下方所有图层。单击改为仅更改下方图层。
+	Changes only the layer below. Click to change all layers below.	仅更改下方图层。单击改为更改下方所有图层。
+	Changing modes will discard an adjustment layer; change mode anyway?	更改模式将丢弃调整图层；仍要更改模式吗？
 	Channel Options	通道选项
 	Charcoal	炭笔
+	Check the error log for details.	请检查错误日志以了解详情。
+	Chinese (Simplified)	简体中文
+	Chinese (Traditional)	繁体中文
+	Choose a Workspace	选择工作区
 	Choose a displacement map	选择置换图
+	Choose a file type that supports this document's colour mode and bit depth.	请选择支持此文档颜色模式和位深度的文件类型。
 	Choose a remix mode	选择重组模式
+	Choose an object and have the adjustment applied to it	选择一个对象并将调整应用到该对象
+	Choose an object rectangle	选择对象矩形区域
+	Choose which layers to sample	选择要采样的图层
 	Chromatic Aberration	色差
 	Chrome	铬黄渐变
 	Circularity	圆度
 	Classic gradient	经典渐变
+	Clear Formats	清除格式
+	Clear Tools	清除工具
+	Click a note to view or edit	单击注释以查看或编辑
+	Click and drag to adjust the satin effect.	单击并拖动以调整光泽效果。
+	Click or drag over the image to enlarge it. The options bar sets the zoom direction.	在图像上单击或拖动以放大。选项栏可设置缩放方向。
+	Click to refresh object finder.	单击以刷新对象查找器。
+	Click to set the first fastening point; Shift, Alt and Ctrl add options.	单击以设置第一个固定点；Shift、Alt 和 Ctrl 可添加选项。
+	Click to set the first fastening point; Shift, Option and Command add options.	单击以设置第一个固定点；Shift、Option 和 Command 可添加选项。
+	Click to zoom in, or drag a marquee to zoom to that area.  Alt and Ctrl give more options.	单击以放大，或拖动选框放大到该区域。Alt 和 Ctrl 提供更多选项。
+	Click to zoom in, or drag a marquee to zoom to that area.  Option and Command give more options.	单击以放大，或拖动选框放大到该区域。Option 和 Command 提供更多选项。
+	Click to zoom out. Alt and Ctrl give more options.	单击以缩小。Alt 和 Ctrl 提供更多选项。
+	Click to zoom out. Option and Command give more options.	单击以缩小。Option 和 Command 提供更多选项。
 	Clipping Path	剪贴路径
 	Clipping Path…	剪贴路径…
+	Clockwise	顺时针
 	Clone source	仿制源
 	Clone source overlay	仿制源叠加
 	Clone source set at {x}, {y}	已将仿制源设为 ({x}, {y})
 	Close Other Panels in Group	关闭组内其他面板
 	Close the Color Picker first.	请先关闭拾色器。
+	Close the current confirmation before changing modes.	请先关闭当前的确认对话框，然后再更改模式。
 	Closed document	已关闭的文档
 	Collage	拼贴
 	Color Decontaminate	净化颜色
 	Color Halftone	彩色半调
+	Color Handling	颜色处理
 	Color Picker (Custom Canvas Color)	拾色器（自定画布颜色）
 	Color Range	色彩范围
+	Color Replacement tool	颜色替换工具
+	Color Swatch Name	色板名称
 	Color management: {error}	色彩管理：{error}
+	Color marks masked areas	颜色标记被蒙版区域
+	Color marks selected areas	颜色标记所选区域
+	Color randomness	颜色随机性
 	Color samplers	颜色取样器
 	Colored Pencil	彩色铅笔
 	Command Palette	命令面板
@@ -129,16 +226,21 @@
 	Commit current crop operation	提交当前裁剪操作
 	Commit or cancel the transform first	请先提交或取消变换
 	Commit transform	提交变换
+	Common	常用
 	Conditional Mode Change	条件模式更改
 	Confirm or cancel the pending Record Again editor first.	请先确认或取消挂起的“再次记录”编辑器。
 	Confirm or cancel the pending menu item first.	请先确认或取消挂起的菜单项。
 	Content	内容
 	Content-Aware Fill Transparent Areas	内容识别填充透明区域
 	Content-Aware Move	内容感知移动
+	Content-Aware Move Selection	内容感知移动选区
+	Contextual	上下文相关
 	Conté Crayon	炭精棒
 	Convert Profile to sRGB	将配置文件转换为 sRGB
+	Convert to Frame	转换为框架
 	Convert to Linked	转换为链接对象
 	Convert to Profile	转换为配置文件
+	Converted to a linked Smart Object	已转换为链接智能对象
 	Cooling Filter (80)	冷却滤镜 (80)
 	Cooling Filter (82)	冷却滤镜 (82)
 	Cooling Filter (LBB)	冷却滤镜 (LBB)
@@ -147,13 +249,24 @@
 	Copy Fill	复制填充
 	Copyright Status	版权状态
 	Copyrighted	受版权保护
+	Correction Options	校正选项
+	Could not complete your request because its group is locked	无法完成您的请求，因为其所在组已锁定
+	Could not complete your request because the tool does not work with Indexed Color images. Please convert the image to RGB or another supported mode before using.	无法完成您的请求，因为此工具不适用于索引颜色图像。请先将图像转换为 RGB 或其他受支持的模式后再使用。
+	Could not create a new sampler because the maximum number of samplers is {max}.	无法创建新取样器，因为取样器数量已达到上限 {max}。
+	Could not open "{name}" because PhotoCraft does not recognize this type of file.	无法打开“{name}”，因为 PhotoCraft 无法识别此类型的文件。
+	Could not open the Image Processor settings file.	无法打开图像处理器设置文件。
+	Could not read Image Processor settings: {error}	无法读取图像处理器设置：{error}
 	Could not set the clone source because it does not work with Indexed Color images (convert image to RGB Color mode to edit).	无法设置仿制源，因为它不适用于索引颜色图像（请将图像转换为 RGB 颜色模式后再编辑）。
+	Could not use the brush tool because the target channel is hidden.	无法使用画笔工具，因为目标通道已隐藏。
 	Could not use the clone stamp tool because the area to clone has not been defined (Alt-click to define a source point).	无法使用仿制图章工具，因为尚未定义要仿制的区域（按住 Alt 键单击以定义源点）。
 	Could not use the clone stamp tool because the area to clone has not been defined (Option-click to define a source point).	无法使用仿制图章工具，因为尚未定义要仿制的区域（按住 Option 键单击以定义源点）。
 	Could not use the magic eraser because it does not work with Bitmap images (convert image to Grayscale mode to edit).	无法使用魔术橡皮擦，因为它不适用于位图图像（请将图像转换为灰度模式后再编辑）。
 	Could not use the magic eraser because it does not work with Indexed Color images (convert image to RGB Color mode to edit).	无法使用魔术橡皮擦，因为它不适用于索引颜色图像（请将图像转换为 RGB 颜色模式后再编辑）。
+	Could not use the perspective crop tool because it does not work with Bitmap images (convert image to Grayscale mode to edit).	无法使用透视裁剪工具，因为它不适用于位图图像（请先将图像转换为灰度模式后再编辑）。
+	Could not use the perspective crop tool because the image contains unsupported layers types.	无法使用透视裁剪工具，因为图像包含不支持的图层类型。
 	Could not use the type tool because the layer is locked.	无法使用文字工具，因为该图层已锁定。
 	Could not use the {tool} because the target layer is a group.	无法使用{tool}，因为目标图层是一个组。
+	Couldn't find an object to select. There might not be enough edge contrast, or the object might be too small.	未能找到可选择的对象。边缘对比度可能不足，或对象过小。
 	Couldn't save preferences: {error}. Retrying…	无法保存首选项：{error}。正在重试…
 	Count Color	计数颜色
 	Count Group	计数组
@@ -161,24 +274,47 @@
 	Count Group Name:	计数组名称：
 	Count group color	计数组颜色
 	Count markers	计数标记
+	Counter clockwise	逆时针
 	Craquelure	龟裂缝
 	Create Vector Mask	创建矢量蒙版
 	Create new layer	创建新图层
 	Create new layer with results	用结果创建新图层
+	Croatian	克罗地亚语
+	Crop Preview	裁剪预览
 	Crop presets	裁剪预设
+	Crop the image before closing?	关闭前是否裁剪图像？
+	Cross Weave	十字交织
 	Currency	货币符号
 	Current document	当前文档
+	Customize Save Dialog File Formats	自定存储对话框文件格式
+	Customize Save Dialog File Formats…	自定存储对话框文件格式…
+	Customize Toolbar	自定工具栏
 	Cutout	木刻
 	Cylindrical	圆柱面
 	Cyrillic	西里尔文
+	Czech	捷克语
+	Danish	丹麦语
+	Darker	更暗
+	Dashed Lines	虚线
+	Data Order	数据顺序
 	Data Points	数据点
+	Data Points:	数据点：
+	Data Set:	数据组：
 	Data Set: {name}  ({index}/{total})	数据组：{name}（{index}/{total}）
+	Data Sets as Files	将数据组导出为文件
 	Data Sets as Files is unavailable on the web	“将数据组导出为文件”在网页端不可用
+	Data Sets as Files stopped at “{name}”	“将数据组导出为文件”在“{name}”处停止
+	Data Sets as Files stopped at “{name}”. Data sets not exported (replacement file not found): {names}	“将数据组导出为文件”在“{name}”处停止。未导出的数据组（未找到替换文件）：{names}
+	Data Sets as Files stopped: another question is open	“将数据组导出为文件”已停止：存在另一个打开的确认提示
+	Data Sets as Files stopped: the document changed while the question was open	“将数据组导出为文件”已停止：确认提示打开期间文档发生了更改
+	Data points must be set before measurements can be recorded.	必须先设置数据点，然后才能记录测量结果。
+	Data sets not exported (replacement file not found): {names}	未导出的数据组（未找到替换文件）：{names}
 	Decrease Type Size	减小字号
 	Decrease Type Size by 10	将字号减小 10
 	Deep Blue	深蓝
 	Deep Emerald	深祖母绿
 	Deep Red	深红
+	Deep Shadows	深邃阴影
 	Deep Yellow	深黄
 	Define Custom Shape	定义自定形状
 	Define Pattern	定义图案
@@ -188,49 +324,95 @@
 	Delete Hidden Layers	删除隐藏图层
 	Delete Note	删除注释
 	Delete Path	删除路径
+	Delete Pin	删除控制点
 	Delete Snapshot	删除快照
 	Delete the currently selected count group	删除当前选中的计数组
+	Delete the group “{group}” and its contents or delete only the group?	要删除组“{group}”及其内容，还是仅删除组？
+	Delete the tool preset "{name}"?	要删除工具预设“{name}”吗？
+	Delete this adjustment layer.	删除此调整图层。
 	Delete this note?	要删除此注释吗？
+	Describe "{name}": ({bytes} bytes)	描述“{name}”：（{bytes} 字节）
+	Destination Folder	目标文件夹
+	Destination does not exist.	目标不存在。
 	Detect Faces	检测人脸
 	Determines the spread of replaced color	决定替换颜色的扩展范围
+	Devanagari	天城文
+	Device Link	设备链接
+	Device Link Profile	设备链接配置文件
 	Diffuse	扩散
 	Dir	目录
+	Disable Format	停用格式
 	Disable Symmetry Path	停用对称路径
+	Disable Vector Mask	停用矢量蒙版
+	Disabled File Formats	已停用的文件格式
 	Displace	置换
 	Display profile not used	未使用显示器配置文件
 	Display profiles: {reason}	显示器配置文件：{reason}
+	Distance from path	与路径的距离
 	Distribute Spacing:	分布间距：
 	Distribute:	分布：
 	Do not erase the foreground swatch color	不擦除前景色板颜色
+	Document Per Artboard	每个画板一个文档
 	Document Tab	文档标签页
+	Don't Crop	不裁剪
 	Don't Enlarge	不放大
+	Drag and drop file formats to customize the saved lists. Save As and Save a Copy still use their standard lists.	拖放文件格式以自定保存列表。“存储为”和“存储副本”仍使用其标准列表。
+	Drag to fill with a gradient.	拖动以填充渐变。
+	Drag to move the layer or selection.	拖动以移动图层或选区。
+	Drag to paint with the foreground color. Shift, Alt and Ctrl change the brush options.	拖动以使用前景色绘制。Shift、Alt 和 Ctrl 可更改画笔选项。
+	Drag to paint with the foreground color. Shift, Option and Command change the brush options.	拖动以使用前景色绘制。Shift、Option 和 Command 可更改画笔选项。
+	Drag to scroll the image in any direction.  Alt and Ctrl give more options	拖动以向任意方向滚动图像。Alt 和 Ctrl 提供更多选项
+	Drag to scroll the image in any direction.  Option and Command give more options	拖动以向任意方向滚动图像。Option 和 Command 提供更多选项
+	Dragged tools	拖移的工具
 	Drawn on the CPU: {reason}. Click for System Info.	由 CPU 绘制：{reason}。点击查看系统信息。
+	Draws a crosshair at the center of the brush outline.	在画笔轮廓中心绘制十字线。
+	Drop files to open them	拖放文件以打开
 	Dropped files weren't placed: their document was closed.	拖放的文件未置入：其所属文档已关闭。
 	Dropped files weren't placed: too many are waiting for their document.	拖放的文件未置入：等待打开所属文档的文件过多。
 	Dry Brush	干画笔
+	Duplicate Group	复制组
 	Duplicate Group…	复制组…
 	Duplicate Layer Comp	复制图层复合
 	Duplicate Layers	复制图层
+	Duplicate layer	复制图层
 	Dust & Scratches	蒙尘与划痕
 	Edge Extension	边缘扩展
+	Edit Adjustment…	编辑调整…
 	Edit Type…	编辑文字…
+	Enable Format	启用格式
 	Enable to remix all layers	启用以重组所有图层
+	Encoding	编码
+	Encoding:	编码：
+	English (UK)	英语（英国）
+	English (US)	英语（美国）
+	Enhance edge	增强边缘
+	Enter a name for the swatch.	输入色板的名称。
+	Enter a pixel value between {low} and {high}. The previous value was kept.	请输入介于 {low} 和 {high} 之间的像素值。已保留原值。
 	Entire Image	整个图像
 	Equalize Histogram	均衡化直方图
 	Erase range of similar colors	擦除相近颜色范围
 	Erase with Brush or Pencil (hold)	使用画笔或铅笔擦除（按住）
 	Error Log	错误日志
+	Errors	错误
+	Estonian	爱沙尼亚语
+	Europe General Purpose 3	欧洲通用 3
+	Europe Prepress 3	欧洲印前 3
+	Europe Web/Internet 2	欧洲 Web/Internet 2
 	Ev	曝光补偿
+	Even Color Weights	平均颜色权重
 	Event	事件
 	Exit Quick Mask	退出快速蒙版
 	Export As: {name}	导出为：{name}
 	Export As: {n} layers	导出为：{n} 个图层
 	Export Contents	导出内容
+	Export Data Sets as Files	将数据组导出为文件
 	Export Paths to File	将路径导出到文件
+	Export Selected Artboards	导出所选画板
 	Export/Import Presets	导出/导入预设
 	Exported contents to {path}	已将内容导出到 {path}
 	Exported presets to {path}	已将预设导出到 {path}
 	Exported to {file}	已导出到 {file}
+	Extra Bold	特粗体
 	Extrude	凸出
 	Eyedroppers	吸管
 	F	F
@@ -238,13 +420,24 @@
 	Feather Radius (pixels):	羽化半径（像素）：
 	Fibers	纤维
 	Field Blur	场景模糊
+	File Extension	文件扩展名
 	File Info	文件简介
+	File Info Categories	文件简介类别
+	File Info Page	文件简介页面
 	File Name Prefix	文件名前缀
+	File Name Prefix:	文件名前缀：
 	File Type	文件类型
+	File Type:	文件类型：
 	Filename	文件名
+	Fill Color	填充颜色
+	Fill Mode	填充模式
 	Fill Path	填充路径
 	Fill Path…	填充路径…
+	Fill Subpaths…	填充子路径…
+	Fill Subpath…	填充子路径…
+	Fill composite image	填充复合图像
 	Fill from History	从历史记录填充
+	Fill only contiguous pixels	仅填充连续像素
 	Fill with Background Color	用背景色填充
 	Fill with Background Color, Preserve Transparency	用背景色填充并保留透明区域
 	Fill with Foreground Color	用前景色填充
@@ -254,18 +447,25 @@
 	Film Simulation	胶片模拟
 	Film Simulation…	胶片模拟…
 	Filter Gallery	滤镜库
+	Finnish	芬兰语
 	Fish	鱼形
 	Fit Image	限制图像大小
 	Flag	旗帜
+	Flame can't draw on this layer because the layer is locked.	火焰无法在此图层上绘制，因为该图层已锁定。
 	Flatness:	平滑度：
+	Flatten All Layers	拼合所有图层
+	Flow:	流量：
 	Focus Area	焦点区域
 	Forward Warp	向前变形
 	Frame Rate	帧速率
 	Free Transform Path	自由变换路径
 	Free Transform Points	自由变换控制点
+	Free Transform is unavailable for an artboard. Select a layer inside it to transform its contents.	画板无法使用自由变换。请选择画板内的图层以变换其内容。
 	Freeze Lasso	冻结套索
 	Freeze Mask	冻结蒙版
+	French (Canada)	法语（加拿大）
 	Fresco	壁画
+	Full Size Brush Tip	全尺寸画笔笔尖
 	Fuzziness	颜色容差
 	GPU backend preference: {backend}	GPU 后端偏好：{backend}
 	GPU device was lost; using the CPU renderer.	GPU 设备已丢失；正在使用 CPU 渲染器。
@@ -274,9 +474,13 @@
 	Generic	通用
 	Geometric Distortion	几何扭曲
 	Geometric Distortion Correction	几何扭曲校正
+	Georgian	格鲁吉亚语
+	German (Switzerland)	德语（瑞士）
 	Global Light	全局光
+	Glossy Paper	高光相纸
 	Glowing Edges	照亮边缘
 	Gradient mode	渐变模式
+	Gradient presets	渐变预设
 	Gradient style	渐变样式
 	Graphic Pen	绘图笔
 	Graphics adapter	图形适配器
@@ -287,66 +491,129 @@
 	Gray Value (Minimum)	灰度值（最小值）
 	Grayscale 16 bit	灰度 16 位
 	Greek	希腊文
+	Green Filter	绿色滤镜
 	Grid Size	网格大小
+	Grid View	网格视图
 	Group Images by Folder	按文件夹分组图像
+	Group Only	仅组
+	Group and Contents	组和内容
+	Gujarati	古吉拉特语
+	Gurmukhi	古尔穆基文
+	H:	H：
 	HDR Toning	HDR 色调
 	HSB Color	HSB 颜色
 	HSL Color	HSL 颜色
 	Hand Tool (hold)	抓手工具（按住）
 	Hard Edge	硬边缘
+	Header	标头
+	Hebrew	希伯来语
+	Height (pixels)	高度（像素）
+	Hide Contextual Task Bar	隐藏上下文任务栏
+	Hide Mesh	隐藏网格
+	Hide count group	隐藏计数群组
+	Hides the cursor during a stroke, which keeps large brushes responsive.	在描边期间隐藏光标，使大画笔保持流畅响应。
 	High Memory Photoshop Document	高内存 Photoshop 文档
 	Highlight	高光
 	History Options	历史记录选项
+	Hold to see the image without this layer's latest changes.	按住可查看不包含此图层最新更改的图像。
 	Horizontal:	水平：
 	How far to let the erasing spread	允许擦除扩散的距离
+	How thick the brush outline is drawn on the canvas.	在画布上绘制画笔轮廓的粗细。
+	Hungarian	匈牙利语
+	IBM PC	IBM PC
+	ICC Profile	ICC 配置文件
+	Ignore sidecar XMP files	忽略附属 XMP 文件
+	Image Processor settings contain an unescaped ampersand.	图像处理器设置包含未转义的 & 符号。
+	Image Processor settings must be UTF-8.	图像处理器设置必须为 UTF-8 编码。
 	Image Statistics	图像统计
 	Image compositor: {processor}	图像合成器：{processor}
 	Images in subfolders will start on a new Contact Sheet	子文件夹中的图像将从新的联系表开始
 	Import Brushes	导入画笔
+	Import Data Set	导入数据组
+	Import Data Set is not open.	“导入数据组”未打开。
 	Import Gradients	导入渐变
+	Import Options	导入选项
 	Import as New Group	作为新组导入
 	Import as New Group keeps “{group}” and adds the file as a new group beside it.	“作为新组导入”会保留“{group}”，并将该文件作为新组添加到其旁边。
 	Importing {what} from {file}…	正在从 {file} 导入{what}…
+	Include Artboard Name	包含画板名称
+	Include Background in Export	导出中包含背景
+	Include ICC Profile	包含 ICC 配置文件
+	Include Overlapping Areas	包含重叠区域
 	Include Subfolders	包含子文件夹
 	Increase Type Size	增大字号
 	Increase Type Size by 10	将字号增大 10
+	Indonesian	印度尼西亚语
+	Infrared Foliage	红外植物
 	Ink Outlines	油墨概况
 	Input	输入
 	Input Folder	输入文件夹
 	Insert Menu Item	插入菜单项目
 	Insert Stop	插入停止
 	Integrated Density	积分密度
+	Interleaved	交错
+	Intersect Transparency Mask	与透明蒙版相交
 	Intersect with Selection	与选区交叉
+	Invalid Image Processor setting: {setting}	无效的图像处理器设置：{setting}
 	Invalid Zoom	无效的缩放比例
+	Invalid numeric entry. An integer between {low} and {high} is required. Restored last valid value.	输入的数值无效。需要 {low} 到 {high} 之间的整数。已恢复上一个有效值。
 	Invalid panel layout	面板布局无效
 	Invert Source 1	反相源 1
 	Invert Source 2	反相源 2
 	Iris Blur	光圈模糊
 	JPEG	JPEG
+	Japan Color for Newspaper	日本报纸颜色
+	Japan General Purpose 2	日本通用 2
+	Japan Magazine Advertisement Color	日本杂志广告颜色
+	Japan Prepress 2	日本印前 2
+	Japan Web/Internet	日本 Web/Internet
+	Kannada	卡纳达语
+	Keep pattern upright	保持图案竖直
+	Keep the same source offset between strokes	在描边之间保持相同的源偏移
+	Keeping existing data sets during import is not supported yet.	暂不支持在导入期间保留现有数据组。
+	Keyboard Shortcut	键盘快捷键
 	LZW Compression	LZW 压缩
 	Lab 16 bit	Lab 16 位
+	Last Channel is Transparency	最后一个通道是透明通道
 	Latin 1	拉丁文 1
 	Latin Extended-A	拉丁文扩展-A
 	Latin Extended-B	拉丁文扩展-B
+	Latvian	拉脱维亚语
 	Layer Comp	图层复合
+	Layer Comps To Files was successful.	“将图层复合导出到文件”已成功完成。
 	Layer Effects	图层效果
 	Layer From Background	从背景生成图层
 	Layer Mask Display Options	图层蒙版显示选项
 	Layer Style…	图层样式…
+	Layer from Background was cancelled	已取消“背景图层化”
 	Layer marquee	图层选框
 	Layer rollover	图层悬停轮廓
+	Layer visibility	图层可见性
+	Layers to Files needs a document with multiple layers.	“将图层导出到文件”需要包含多个图层的文档。
 	Lens Blur	镜头模糊
 	Lens Correction	镜头校正
+	Lens Correction Profile	镜头校正配置文件
 	Lens Profile	镜头配置文件
+	Lighter	更亮
 	Limits	限制
 	Line preview	直线预览
 	Lining	等高数字
 	Linked	已链接
 	Liquify	液化
+	Lithuanian	立陶宛语
 	Little memory would be left after opening this file. Close other apps first, or PhotoCraft may run out of memory.	打开此文件后剩余内存将很少。请先关闭其他应用，否则 PhotoCraft 可能会耗尽内存。
+	Load Abstract Profile…	载入抽象配置文件…
+	Load DeviceLink Profile…	载入设备链接配置文件…
+	Load Gradients…	载入渐变…
+	Load Multiple DICOM Files…	载入多个 DICOM 文件…
 	Load Selection	载入选区
+	Load a settings file from disk	从磁盘载入设置文件
 	Local Adaptation	局部适应
 	Lock Transparent Pixels	锁定透明像素
+	Log (*.TXT)	日志 (*.TXT)
+	Log Errors to File	将错误记录到文件
+	Lookup	查找
+	Mac	Mac
 	Magnetic Lasso	磁性套索
 	Make	制造商
 	Make Selection from Path	从路径建立选区
@@ -355,47 +622,88 @@
 	Make Work Path	建立工作路径
 	Make Work Path…	建立工作路径…
 	Make:	制造商：
+	Malayalam	马拉雅拉姆语
+	Mandala Symmetry	曼陀罗对称
+	Manual Refresh	手动刷新
+	Marathi	马拉地语
 	Mask Channel	蒙版通道
+	Mask Color	蒙版颜色
 	Mask None	无蒙版
+	Mask mode	蒙版模式
+	Mask…	蒙版…
+	Match Best Profile	匹配最佳配置文件
 	Match Color	匹配颜色
 	Math Symbols	数学符号
 	Matte Color	杂边颜色
+	Matte Paper	无光相纸
+	Max distance from path	距路径的最大距离
 	Maximize Compatibility	最大化兼容
+	Maximum scale factor	最大缩放系数
 	Memory Usage Percent	内存使用率
 	Merge Channels	合并通道
+	Merge Clipping Mask	合并剪贴蒙版
 	Merged	已合并
 	Minimize Panel	最小化面板
 	Minimizes clipping in shadows and highlights, and keeps colors from shifting hue	尽量减少阴影和高光裁剪，并防止色彩偏色
+	Minimum scale factor	最小缩放系数
+	Mixer Brush tool	混合器画笔工具
+	Monitor Color	显示器颜色
 	Monitor profile in use on {display}: {profile}	{display} 正在使用的显示器配置文件：{profile}
 	Monitor profile in use: {profile}	正在使用的显示器配置文件：{profile}
 	Monitor profile on {display} (main window): {profile}	{display}（主窗口）的显示器配置文件：{profile}
 	Monitor profile on {display}: {profile}	{display} 的显示器配置文件：{profile}
 	Monitor profile: {profile}	显示器配置文件：{profile}
+	More properties	更多属性
 	Motion Blur	动感模糊
+	Multi-Page Document	多页文档
+	Name Options	名称选项
+	New Artboard	新建画板
+	New Brush	新建画笔
 	New Channel	新建通道
 	New Crop Preset	新建裁剪预设
+	New Gradient…	新建渐变…
+	New Group from Layers	从图层新建组
 	New Guide Layout	新建参考线版面
 	New Layer Comp	新建图层复合
 	New Selection	新选区
 	New Set	新建组
 	New Spot Channel	新建专色通道
+	New Workflow Preset	新建工作流预设
+	New Workflow Preset…	新建工作流预设…
 	Next Data Set	下一数据组
 	Next Pasteboard Color	下一个粘贴板颜色
+	No Cursor While Painting	绘画时不显示光标
 	No anchor to delete	没有可删除的锚点
+	No brushed area to subtract from. Turn off Remove after each stroke to brush one first.	没有可从中减去的画笔涂抹区域。请先关闭“每次描边后移除”并涂抹一个区域。
+	No characters are selected	未选择任何字符
 	No colour under the pointer	指针下方没有颜色
 	No document is open.	没有打开的文档。
 	No document.	没有文档。
+	No file has been selected	未选择文件
+	No layer comp is selected or applied, so nothing was exported.	未选择或应用任何图层复合，因此未导出任何内容。
 	No menu item belongs to this chooser.	此选择器没有所属菜单项。
 	No options for the Add Anchor Point Tool.	“添加锚点工具”没有可用选项。
 	No options for the Delete Anchor Point Tool.	“删除锚点工具”没有可用选项。
 	No path is available for this action	当前没有可用于此操作的路径
 	No path to make a mask from: draw one with the Pen tool or select one in the Paths panel.	没有可用于创建蒙版的路径：请用钢笔工具绘制路径或在“路径”面板中选择一条路径。
 	No path to make a shape from: draw one with the Pen tool or select one in the Paths panel.	没有可用于创建形状的路径：请用钢笔工具绘制路径或在“路径”面板中选择一条路径。
+	No pattern to preview	没有可预览的图案
+	No pixels are more than 50% selected. The selection edges will not be visible.	没有任何像素的选区范围超过 50%。选区边缘将不可见。
 	No pixels are selected.	尚未选择任何像素。
 	No recorded step belongs to this editor.	没有属于此编辑器的已记录步骤。
+	No sky was detected	未检测到天空
 	No slices are selected. Click a slice in the preview to select it.	未选中任何切片。请点击预览中的切片以将其选中。
 	No step is waiting.	没有正在等待的步骤。
+	No text is being edited	当前没有正在编辑的文本
+	No tool presets are defined for the current tool.	当前工具未定义任何工具预设。
 	No type to format	没有可设置格式的文字
+	Normal Brush Tip	标准画笔笔尖
+	North America General Purpose 2	北美通用 2
+	North America Newspaper	北美报纸
+	North America Prepress 2	北美印前 2
+	North America Web/Internet	北美 Web/Internet
+	Norwegian (Bokmål)	挪威语（书面挪威语）
+	Norwegian (Nynorsk)	挪威语（新挪威语）
 	Not available yet	暂不可用
 	Note Paper	便条纸
 	Note deleted, but the preference could not be saved: {error}	注释已删除，但无法保存首选项：{error}
@@ -403,24 +711,45 @@
 	Nudge	微调
 	Numbers	数字
 	Numerals	数字样式
+	Object Subtract	减去对象
 	Ocean Ripple	海洋波纹
+	Odia	奥里亚语
+	Offset between rows	行间偏移
 	Oil Paint	油画
+	Only 8 bits can be read so far	目前仅支持读取 8 位图像
 	Open Panel in Own Window	在独立窗口中打开面板
 	Open Recent is unavailable on the web	“打开最近使用的文件”在网页端不可用
 	Open as Smart Object…	打开为智能对象…
+	Open the Brush Preset picker	打开画笔预设选取器
 	Opened Files	已打开的文件
 	Opened {url}	已打开 {url}
 	Opening this document uses more memory and may slow down your computer or other running applications.	打开此文档会占用较多内存，可能会使计算机或其他正在运行的应用变慢。
 	Opening “{name}” requires an estimated {est} GiB of memory ({avail} GiB available).	打开“{name}”预计需要 {est} GiB 内存（当前可用 {avail} GiB）。
 	Opening “{name}” requires an estimated {est} GiB of memory. The available memory could not be measured.	打开“{name}”预计需要 {est} GiB 内存，且无法测得当前可用内存。
 	Operation	操作
+	Other Cursor	其他光标
+	Other Cursors	其他光标
+	Other tools show a crosshair as the pointer.	其他工具以十字线作为指针。
+	Other tools show their tool icon as the pointer.	其他工具以其工具图标作为指针。
+	Other...	其他...
 	Output Folder	输出文件夹
+	Output Medium	输出介质
+	Override Action "Open" Commands	覆盖动作“打开”命令
+	Override Action "Save As" Commands	覆盖动作“存储为”命令
 	PNG	PNG
 	Package	打包
 	Paint Daubs	绘画涂抹
+	Painting Cursor	绘画光标
+	Painting Cursors	绘画光标
 	Painting Mode	绘画模式
+	Painting area diameter	绘画区域直径
+	Painting tolerance	绘画容差
+	Painting tools show a crosshair as the pointer.	绘画工具以十字线作为指针。
+	Painting tools show their tool icon as the pointer.	绘画工具以其工具图标作为指针。
+	Palette	调色板
 	Palette Knife	调色刀
 	Paper	相纸
+	Paragraph Text Size	段落文本大小
 	Paste Complete Stroke	粘贴完整描边
 	Paste Fill	粘贴填充
 	Patch	修补
@@ -428,13 +757,28 @@
 	Path alignment	路径对齐方式
 	Path arrangement	路径排列方式
 	Pattern Fill…	图案填充…
+	Pattern Name	图案名称
+	Pattern Scale	图案缩放
+	Pattern preview	图案预览
+	Pattern rotate angle	图案旋转角度
+	Pattern spacing	图案间距
+	Pattern translation along height	沿高度方向平移图案
+	Pattern translation along width	沿宽度方向平移图案
 	Pause For takes a whole number of seconds	“暂停”需要整数秒数
+	Persian	波斯语
 	Perspective Crop	透视裁剪
 	PhotoCraft	PhotoCraft-Spektrafilm
+	PhotoCraft could not save your unsaved work for recovery after a graphics error; save it yourself.	发生图形错误后，PhotoCraft 无法保存您未保存的工作以供恢复；请手动保存。
 	PhotoCraft keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoCraft 会持续重试；在保存成功前关闭应用将丢失对首选项的更改。
 	Photomerge	图像拼接
 	Pick Color From Image	从图像吸取颜色
+	Pick an XML file to load	选择要载入的 XML 文件
+	Pick an XML file to save	选择要保存的 XML 文件
+	Picture Frame can't draw on this layer because the layer is locked.	图片框架无法在此图层上绘制，因为该图层已锁定。
+	Pin menu	固定菜单
 	Pinch	挤压
+	Place	置入
+	Place Along Path	沿路径放置
 	Place Embedded	置入嵌入对象
 	Place Linked	置入链接对象
 	Place Scale Marker	放置比例尺标记
@@ -444,78 +788,141 @@
 	Plastic Wrap	塑料包装
 	Platform: {os} {arch}	平台：{os} {arch}
 	Playhead	播放头
+	Please select the lens profile (LCP) to apply.	请选择要应用的镜头配置文件 (LCP)。
+	Please specify destination.	请指定目标位置。
 	Polar Coordinates	极坐标
+	Polish	波兰语
+	Portuguese (Brazil)	葡萄牙语（巴西）
+	Portuguese (Portugal)	葡萄牙语（葡萄牙）
 	Preferences can't be saved	无法保存首选项
 	Preferences saved	首选项已保存
 	Preferences were reset: {error}	首选项已重置：{error}
 	Preparing Free Transform	正在准备自由变换
+	Preserve Artboard	保留画板
+	Preset options	预设选项
 	Pressure Curve	压感曲线
+	Preview (Alt+P)	预览 (Alt+P)
+	Preview off	关闭预览
+	Preview on	开启预览
 	Previous Data Set	上一数据组
 	Previous Pasteboard Color	上一个粘贴板颜色
 	Print Chain	相纸输出（胶片观感）
 	Printed to {path}	已打印到 {path}
+	Printer Profile	打印机配置文件
 	ProPhoto	ProPhoto
 	ProPhoto RGB	ProPhoto RGB
+	Projection	投影
 	Proof Color	校样颜色
 	Proportional	比例宽度
 	Proportional Lining	比例等高数字
 	Proportional Oldstyle	比例旧式数字
 	Public Domain	公有领域
 	Pucker	褶皱
+	Punjabi	旁遮普语
 	Push Left	左推像素
 	Quick Mask Options	快速蒙版选项
 	Quick Selection	快速选择
 	RAW Develop is already open	RAW 显影已打开
+	RAW color profile unavailable	RAW 颜色配置文件不可用
 	RGB 16 bit	RGB 16 位
+	Radial Symmetry	径向对称
+	Random Fill	随机填充
+	Range of colors to fill	要填充的颜色范围
 	Rasterize Vector Mask	栅格化矢量蒙版
+	Raw Options	RAW 选项
+	Raw Options is already open	RAW 选项已打开
 	Reading	读取中
+	Rec. 2020	Rec. 2020
 	Reconstruct All	全部重建
 	Recovered {name}	已恢复 {name}
+	Red Filter	红色滤镜
 	Relink to File	重新链接到文件
+	Relinked Smart Object	已重新链接智能对象
+	Remember to disable the printer's color management in the print settings dialog box.	请记得在打印设置对话框中停用打印机的颜色管理。
+	Remember to enable the printer's color management in the print settings dialog box.	请记得在打印设置对话框中启用打印机的颜色管理。
 	Remove Ghosts	移除重影
 	Remove Variable	删除变量
 	Remove area after a single stroke	单次描边后立即移除区域
+	Remove background	移除背景
 	Rename Brush	重命名画笔
 	Rename Layer Comp	重命名图层复合
 	Rendering	渲染中
+	Rendering Intent	渲染意图
 	Reorder Layer	调整图层顺序
+	Replace Adjustment	替换调整
 	Replace Color	替换颜色
 	Replace Contents	替换内容
+	Replace Existing Data Sets	替换现有数据组
+	Replace Layer Mask?	替换图层蒙版？
+	Replace Vector Mask?	替换矢量蒙版？
 	Replace deletes everything in “{group}” first, including presets you edited or moved there. This can't be undone.	“替换”会先删除“{group}”中的所有内容，包括你在此编辑或移动进去的预设。此操作无法撤销。
+	Replace the Shape's Path?	替换形状路径？
+	Replaced Smart Object contents	已替换智能对象内容
+	Report a problem	报告问题
 	Reposition	自动对齐位置
+	Reset All Warning Dialogs	复位所有警告对话框
+	Reset Depth	重置深度
+	Reset {}	重置 {}
 	Resize to Fit	调整大小以适合
+	Restore default settings?	恢复默认设置？
+	Restore the defaults for every tool?	复位所有工具的默认设置？
+	Retain When Saving	保存时保留
 	Reticulation	网状
+	Return this adjustment to its default settings.	将此调整恢复为默认设置。
+	Reverse Page Order	逆序排列页面
+	Ring spacing	环形间距
 	Ripple	波纹
 	Rise	上升
+	Romanian	罗马尼亚语
+	Rotate Canvas	旋转画布
+	Rotate For Best Fit	旋转以达到最佳适合度
 	Rotate for best fit	旋转以获得最佳排列
+	Rotate pattern	旋转图案
 	Rough Pastels	粗糙蜡笔
+	Run	运行
 	Same as Source	与源文件相同
 	Sample	取样
 	Sample all layers	对所有图层取样
 	Sample content from all visible layers	从所有可见图层取样内容
 	Sampling	取样方式
+	Save Dialog File Format Options	存储对话框文件格式选项
 	Save Path	存储路径
+	Save and Close	保存并关闭
 	Save as JPEG	存储为 JPEG
 	Save as PSD	存储为 PSD
 	Save as TIFF	存储为 TIFF
+	Save the current dialog settings to disk	将当前对话框设置保存到磁盘
+	Save this document to apply your changes to the smart object in "{name}".	保存此文档以将更改应用到“{name}”中的智能对象。
 	Save your work and restart PhotoCraft to retry GPU acceleration. CPU rendering remains active for this session.	请保存工作并重启 PhotoCraft 以重试 GPU 加速。当前会话将继续使用 CPU 渲染。
+	Saved RGB profile unavailable	已保存的 RGB 配置文件不可用
 	Saved a copy as {path}	已将副本存储为 {path}
 	Saved {path}; image assets: {n} in {dir}	已保存 {path}；图像资源：{n} 个已写入 {dir}
 	Saving	正在保存
+	Saving Image Processor settings is unavailable.	保存图像处理器设置不可用。
 	Scale (%)	缩放 (%)
 	Scale Effects	缩放效果
 	Scale Factor	比例系数
 	Scale Horizontal:	水平缩放：
+	Scale Layer Effects	缩放图层效果
 	Scale Units	比例单位
 	Scale Vertical:	垂直缩放：
+	Scale progression	缩放递进
+	Script Alert	脚本警告
 	Script Events Manager	脚本事件管理器
+	Search for tools, help, and more	搜索工具、帮助和更多内容
+	Segment Count:	段数：
 	Select All Layers	选择所有图层
+	Select All Pins	选择所有控制点
 	Select Custom Color…	选择自定颜色…
+	Select File…	选择文件…
+	Select Folder…	选择文件夹…
 	Select Inverse	反选
 	Select Layer Under Cursor	选择光标下的图层
 	Select Pixels	选择像素
+	Select a data set to apply.	选择要应用的数据组。
 	Select an action first.	请先选择一个动作。
 	Select and Mask	选择并遮住
+	Select the font style	选择字体样式
 	Selected Adjustments	所选调整图层
 	Selected Layer	所选图层
 	Selected Layer Comp Only	仅限所选图层复合
@@ -524,6 +931,7 @@
 	Selection…	选区…
 	Sent to the printer ({spooler})	已发送至打印机（{spooler}）
 	Sepia	棕褐色
+	Serbian	塞尔维亚语
 	Set 	组 
 	Set 1	样式集 1
 	Set 10	样式集 10
@@ -545,75 +953,150 @@
 	Set 7	样式集 7
 	Set 8	样式集 8
 	Set 9	样式集 9
+	Set Auto Rotation	设置自动旋转
+	Set Data Points…	设置数据点…
+	Set Frame stroke type	设置框架描边类型
+	Set Frame stroke width	设置框架描边宽度
 	Set Measurement Scale	设置测量比例
+	Set additional options	设置其他选项
 	Set additional pen and path options	设置其他钢笔与路径选项
+	Set align type for stroke	设置描边对齐方式
 	Set exposure for stroke	设置描边曝光度
 	Set flow rate for stroke	设置描边流量
+	Set opacity for fill	设置填充不透明度
 	Set opacity for stroke	设置描边不透明度
+	Set radius of rounded corners	设置圆角半径
+	Set source for fill area	设置填充区域源
+	Set text color	设置文本颜色
 	Set the brush angle	设置画笔角度
 	Shadows/Highlights	阴影/高光
 	Shape Blur	形状模糊
+	Shape preview	形状预览
 	Shape properties	形状属性
+	Sharpen For	锐化对象
 	Shear	切变
 	Shell Lower	下贝壳
 	Shell Upper	上贝壳
+	Shift adds to the selection; with the button up it constrains a straight segment.	按住 Shift 可添加到选区；释放鼠标按键时可约束为直线段。
+	Shift and Alt change the move options.	Shift 和 Alt 可更改移动选项。
+	Shift and Option change the move options.	Shift 和 Option 可更改移动选项。
+	Show Brush Leash While Smoothing	平滑时显示画笔牵引线
 	Show Channels in Color	用原色显示通道
+	Show Contextual Task Bar	显示上下文任务栏
+	Show Crosshair in Brush Tip	在画笔笔尖中显示十字线
+	Show Inactive Artboard Guides	显示非活动画板参考线
+	Show Only Crosshair While Painting	绘画时仅显示十字线
+	Show count group	显示计数群组
+	Show or hide the painted mask areas	显示或隐藏已绘制的蒙版区域
+	Show or hide this adjustment layer.	显示或隐藏此调整图层。
+	Show previously dismissed warning dialogs again?	再次显示先前关闭的警告对话框？
+	Shows just a crosshair during a stroke, which keeps large brushes responsive.	在描边期间仅显示十字线，使大画笔保持流畅响应。
+	Sidecars	附属文件
+	Size (bytes)	大小（字节）
+	Size (pt)	大小（点）
+	Skip symbol rotation	跳过符号旋转
+	Slovak	斯洛伐克语
+	Slovenian	斯洛文尼亚语
 	Smart Sharpen	智能锐化
+	Smoothes edge transition	平滑边缘过渡
 	Smudge Stick	涂抹棒
 	Snapped to 45°	已对齐到 45°
 	Software adapter	软件适配器
 	Solarized Dark	Solarized（深色）
+	Some file formats cannot be disabled	某些文件格式无法停用
+	Some notes are placed outside the canvas.	部分注释位于画布之外。
 	Source 1 Channel	源 1 通道
 	Source 2 Channel	源 2 通道
 	Source Channel	源通道
 	Source Folder	源文件夹
+	Source Images	源图像
 	Source Layer	源图层
+	Source Mode	源模式
 	Source: document closed	源：文档已关闭
 	Space	间距
 	Sparkle	闪烁
 	SpektraFilm	SpektraFilm
 	Spherical	球面
 	Spin Blur	旋转模糊
+	Spiral	螺旋
 	Sprayed Strokes	喷色描边
 	Squeeze	紧缩
+	Star Ratio	星形比例
 	Starting Serial Number	起始序列号
 	Step {step} ({id}) failed: {error}	步骤 {step}（{id}）失败：{error}
 	Stop For Errors	遇到错误时停止
+	Stop for Errors	遇到错误时停止
 	Stop recording or playback before changing the Actions library.	更改“动作”库之前，请先停止记录或回放。
 	Stroke Path	描边路径
+	Stroke Subpaths…	描边子路径…
+	Stroke Subpath…	描边子路径…
 	Stroke footprint	描边覆盖区
 	Stroke preview	描边预览
+	Strong Blue Filter	强蓝色滤镜
+	Strong Red Filter	强红色滤镜
 	Structure	结构
 	Style Library	样式库
 	Stylistic Sets	样式集
 	Subtract Path from Selection	从选区中减去路径
+	Subtract Transparency Mask	减去透明蒙版
 	Subtract from Selection	从选区减去
+	Subtract from brushed area	从画笔涂抹区域减去
+	Subtract from mask areas to remove adjustment from areas of the image	从蒙版区域减去，以从图像对应区域移除调整
+	Suppress Color Profile Warnings	禁止显示颜色配置文件警告
+	Suppress File Open Options Dialogs	禁止显示打开文件选项对话框
 	Surface Blur	表面模糊
+	Swatch color	色板颜色
+	Swedish	瑞典语
+	Symmetry Fill	对称填充
+	Symmetry type	对称类型
 	TIFF	TIFF
+	Tab Group	选项卡组
+	Table Order	表顺序
 	Tablet Input	数位板输入
 	Tabular	表格等宽
 	Tabular Lining	表格等高数字
 	Tabular Oldstyle	表格旧式数字
+	Tamil	泰米尔语
+	Target Mode	目标模式
+	Telugu	泰卢固语
+	Template Folder	模板文件夹
 	Temporary	临时
+	Text Anti-aliasing	文本消除锯齿
+	Text File (*.TXT)	文本文件 (*.TXT)
+	Text Orientation	文本方向
 	Text frame	文本框
 	Text on path	路径文字
 	Text outline	文字轮廓
 	Texturizer	纹理化
+	Thai	泰语
 	Thaw Mask	解冻蒙版
 	The Actions file is too large.	“动作”文件过大。
 	The Actions library changed. Choose the command again.	“动作”库已更改，请重新选择命令。
 	The GPU compositor is still being prepared	GPU 合成器仍在准备中
+	The Image Processor settings file is too large.	图像处理器设置文件过大。
 	The Record Again command changed.	“再次记录”命令已更改。
+	The Ruler tool has been activated while this dialog is open. You may use it to measure the pixel length for use in your scale.	此对话框打开期间已激活标尺工具。您可以用它测量像素长度以用于比例计算。
+	The Spot Healing Brush Tool automatically samples pixels to correct a spot with one step. To manually set the source, use the Healing Brush Tool.	污点修复画笔工具会自动采样像素以一步修复污点。要手动设置源，请使用修复画笔工具。
 	The action or insertion command changed. Request Insert Menu Item again.	动作或插入命令已更改，请重新请求“插入菜单项目”。
 	The actions changed. Request Record Again again.	动作已更改，请重新请求“再次记录”。
 	The actions changed. Request Replace Actions again.	动作已更改，请重新请求“替换动作”。
 	The adjustment target is missing or unavailable.	调整目标缺失或不可用。
+	The brush outline marks the whole area the brush covers.	画笔轮廓标记画笔覆盖的整个区域。
+	The brush outline marks where the brush paints at half strength.	画笔轮廓标记画笔以半数强度绘制的范围。
 	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	画布当前按 sRGB 显示。可在 编辑 › 颜色设置 中选择显示器配置文件。
 	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	{display} 上的画布当前按 sRGB 显示。可在 编辑 › 颜色设置 中选择显示器配置文件。
+	The color of the line that joins a smoothed stroke to the pointer.	将平滑描边连接到指针的线条颜色。
+	The color of the preview shown while you edit a brush.	编辑画笔时显示的预览颜色。
+	The command 'Select' is not currently available	命令“选择”当前不可用
 	The command permissions changed. Choose the command again.	命令权限已更改，请重新选择命令。
 	The command permissions changed. Request Insert Menu Item again.	命令权限已更改，请重新请求“插入菜单项目”。
 	The command permissions changed. Request Record Again again.	命令权限已更改，请重新请求“再次记录”。
+	The current scratch directory ({path}) doesn't report its free space, so PhotoCraft can't stop before it fills up, and large files get no extra room from it without a Scratch Size Limit. This warning applies to the current configuration; changes above take effect on Apply or OK. Set a limit or use a local disk.	当前暂存盘目录 ({path}) 未报告可用空间，因此 PhotoCraft 无法在空间耗尽前停止，且在未设置暂存大小限制时大型文件也不会获得额外空间。此警告适用于当前配置；上述更改将在“应用”或“确定”后生效。请设置大小限制或改用本地磁盘。
+	The data set file is not valid UTF-8	数据组文件不是有效的 UTF-8 编码
+	The destination document is no longer open. Choose another one.	目标文档已关闭。请选择另一个文档。
 	The dialog names no action	该对话框未指定动作
+	The document changed. Choose the image mode again.	文档已更改。请重新选择图像模式。
+	The document changed. Drag the mask again to replace it.	文档已更改。请重新拖动蒙版以进行替换。
 	The document changed. Open Count Group Name again.	文档已更改，请重新打开“计数组名称”。
 	The document changed. Please choose Clear All again.	文档已更改，请重新选择“全部清除”。
 	The document changed. Request Record Again again.	文档已更改，请重新请求“再次记录”。
@@ -621,43 +1104,85 @@
 	The document or active layer changed. Open Stroke again.	文档或当前图层已更改，请重新打开“描边”。
 	The document or its notes changed. Please delete the note again.	文档或其注释已更改，请重新删除注释。
 	The document or selected layers changed. Choose Duplicate Layer again.	文档或所选图层已更改，请重新选择“复制图层”。
+	The document this question was about is no longer the active document, so nothing was cropped.	此提示所针对的文档已不再是当前活动文档，因此未执行任何裁剪。
+	The estimate is above 8 GiB and the available memory is unknown, so this process or browser tab may run out of memory. You can still try to open it.	估算内存占用超过 8 GiB 且可用内存未知，因此该进程或浏览器选项卡可能会耗尽内存。您仍可以尝试打开。
 	The fill for this layer must be rasterized before proceeding. It will no longer be editable as a fill. Rasterize the fill?	继续操作前必须先栅格化此图层的填充内容，之后将无法作为填充进行编辑。确定要栅格化吗？
 	The keyboard shortcuts were not saved: {error}	键盘快捷键未保存：{error}
+	The object 'Layer "{name}"' is not currently available	对象“图层‘{name}’”当前不可用
+	The picker did not return a data file.	选取器未返回数据文件。
 	The preference could not be saved: {error}	无法保存首选项：{error}
+	The selected file must be a path or file name.	所选文件必须是路径或文件名。
+	The selected path is not valid Unicode.	所选路径不是有效的 Unicode 字符串。
+	The settings file name is not valid text.	设置文件名不是有效文本。
+	The shortcut '{letter}' is already in use by {command}.	快捷键“{letter}”已被 {command} 占用。
+	The tool preset changed. Select it again to delete it.	工具预设已更改。请重新选择后再删除。
+	The video layer changed before it could be converted.	视频图层在转换前发生了更改。
+	There are no measurement data points currently enabled for the {source}.	当前没有为 {source} 启用的测量数据点。
+	There is no color to sample at this point in this tile.	此拼贴中的该位置没有可采样的颜色。
 	This adjustment ({key}) is kept as imported and can't be edited yet.	此调整（{key}）按导入原样保留，暂不支持编辑。
+	This command is unavailable while a Perspective Crop is pending.	透视裁剪挂起期间此命令不可用。
 	This custom shape can't be added to a shape layer with a path operation: choose New Layer	无法通过路径操作将此自定形状添加到现有形状图层：请选择“新图层”
+	This data set encoding is not supported yet.	暂不支持此数据组编码。
+	This file does not contain Image Processor settings.	此文件不包含图像处理器设置。
+	This key is free, but an action can be given it too, and then the action runs instead of this command.	此按键空闲，但如果同时将其分配给某个动作，则会优先运行该动作而非此命令。
+	This layer uses a font that is not installed.	此图层使用了尚未安装的字体。
 	This session: {reason}	本次会话：{reason}
 	This shape can't be created	无法创建此形状
 	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	继续操作前必须先栅格化此形状图层，之后将无法作为形状进行编辑。确定要栅格化吗？
 	This smart object must be rasterized before proceeding. Edit Contents will no longer be available. Rasterize the smart object?	继续操作前必须先栅格化此智能对象，之后“编辑内容”将不可用。确定要栅格化吗？
+	This step plays with the remembered Content-Aware Fill settings, and their Custom sampling area isn't remembered. Fill once with Auto or Rectangular sampling in Content-Aware Fill, then play it again.	此步骤使用已记住的内容识别填充设置播放，但其“自定”取样区域不会被记住。请先在“内容识别填充”中使用“自动”或“矩形”取样填充一次，然后再重新播放。
+	This tool has no options.	此工具没有选项。
 	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	继续操作前必须先栅格化此文字图层，之后其文字将无法编辑。确定要栅格化吗？
 	Tiles	瓷砖拼贴
 	Tilt-Shift	移轴模糊
 	Tip	笔尖
+	To change a shortcut: choose the set to change, or make a copy with New Set. Click the command's shortcut, press the keys, then press Accept or Enter. OK saves the set.	更改快捷键：选择要修改的快捷键组，或通过“新建组”创建副本。单击命令的快捷键，按下新按键，然后按“接受”或 Enter。点击“确定”保存该组。
 	Toggle Layer Mask Overlay	切换图层蒙版叠加显示
 	Toggle the Brush Settings panel	切换“画笔设置”面板
+	Toggle the Clone Source panel	切换仿制源面板
 	Toggle visibility of count group	切换计数组的可见性
 	Tolerance for choosing related colors	选择相近颜色时的容差
 	Tool:	工具：
+	Top align text	顶对齐文本
 	Torn Edges	撕边
 	Total Ink	总墨量
 	Trace Contour	描边轮廓
 	Transform Path	变换路径
+	Transforming a video layer requires converting it to a smart object layer.	变换视频图层需要先将其转换为智能对象图层。
 	Transport	播放控制
 	Trap	陷印
+	Tree can't draw on this layer because the layer is locked.	树无法在此图层上绘制，因为该图层已锁定。
 	Trim	裁切
 	Trim Layers	修整图层
+	Turkish	土耳其语
 	Twirl Clockwise	顺时针旋转扭曲
 	Twirl Counterclockwise	逆时针旋转扭曲
 	Type editor	文字编辑器
 	Type mask	文字蒙版
 	Type transform	文字变换
+	Ukrainian	乌克兰语
 	Underpainting	底纹效果
 	Underwater	水下
 	Update Layer Comp	更新图层复合
+	Urdu	乌尔都语
+	Use Auto-Spacing	使用自动间距
+	Use Filename as Caption	将文件名用作题注
+	Use First Column For Data Set Names	将第一列用作数据组名称
+	Use Legacy Channel Shortcuts	使用旧版通道快捷键
+	Use Legacy Undo Shortcuts	使用旧版撤销快捷键
 	Use Open Documents	使用已打开的文档
+	Use sidecars, write only on Done	使用附属文件，仅在完成时写入
+	Use the mouse to create a new custom Frame	使用鼠标创建新的自定框架
+	Use the mouse to create a new elliptical Frame	使用鼠标创建新的椭圆形框架
+	Use the mouse to create a new polygonal Frame	使用鼠标创建新的多边形框架
+	Use the mouse to create a new rectangular Frame	使用鼠标创建新的矩形框架
+	Use the mouse to create a new triangular Frame	使用鼠标创建新的三角形框架
+	Use transparency when blending patch	混合修补时使用透明度
+	Using the first column for data set names is not supported yet.	暂不支持将第一列用作数据组名称。
 	Vanishing Point	消失点
 	Vertical:	垂直：
+	Vietnamese	越南语
+	View previous state	查看上一个状态
 	Vignette	暗角
 	Vignette Removal	暗角去除
 	Visible Layers Only	仅可见图层
@@ -671,13 +1196,24 @@
 	Watercolor	水彩
 	Web Color	Web 颜色
 	WebP	WebP
+	Western	西文
+	Whether to show inactive Artboard guides	是否显示非活动画板参考线
+	While smoothing makes the stroke trail behind the pointer, a line joins the stroke to the pointer.	当平滑功能使描边跟随在指针后方时，用一条线连接描边与指针。
 	White Color	白色
+	Width (pixels)	宽度（像素）
+	WinTab reads pressure, tilt, rotation and the eraser end from the tablet driver. Turn off Windows Ink in your tablet's software utility (for example Wacom Center) before using it.	WinTab 会直接从数位板驱动程序读取压感、倾斜、旋转和橡皮擦端数据。使用前请在数位板设置工具（例如 Wacom Center）中关闭 Windows Ink。
 	Wind	风
 	Window renderer: {renderer}	窗口渲染器：{renderer}
+	XML Files (*.xml)	XML 文件 (*.xml)
+	Yellow Filter	黄色滤镜
+	You must choose a destination folder.	必须选择一个目标文件夹。
+	You must choose a source folder.	必须选择一个源文件夹。
 	You must save to at least one file type.	必须至少保存为一种文件类型。
 	ZigZag	水波
 	Zoom In (hold, drag to scrub)	放大（按住并拖动可连续缩放）
 	Zoom Out (hold)	缩小（按住）
+	[Select Image Folder]	[选择图像文件夹]
+	art history brush	历史记录艺术画笔
 	auto	自动
 	blue	蓝色
 	blur tool	模糊工具
@@ -685,6 +1221,7 @@
 	brush tool	画笔工具
 	brushes	画笔
 	burn tool	加深工具
+	clone stamp tool	仿制图章工具
 	couldn't read the file	无法读取文件
 	dodge tool	减淡工具
 	fallback	回退
@@ -692,32 +1229,58 @@
 	gradients	渐变
 	gray	灰色
 	green	绿色
+	healing brush	修复画笔
 	it is a folder, not a file; drop the files inside it instead	这是一个文件夹而非文件；请拖放其中的文件
 	layer mask	图层蒙版
+	magic eraser	魔术橡皮擦工具
 	manual	手动
 	no destination document	没有目标文档
+	no document open	没有打开的文档
 	none	无
+	not a Contact Sheet II settings file	不是“联系表 II”设置文件
 	off	关
 	on	开
 	orange	橙色
+	paint bucket	油漆桶工具
+	pen tool	钢笔工具
+	pixels/cm	像素/厘米
+	pixels/inch	像素/英寸
 	previous reading kept; the last re-read failed: {reason}	已保留上次读取结果；最近一次重读失败：{reason}
+	px	px
 	red	红色
 	sRGB	sRGB
 	sharpen tool	锐化工具
 	shortcut	快捷键
 	smudge tool	涂抹工具
 	sponge tool	海绵工具
+	spot healing brush	污点修复画笔
+	the document has only the Background layer	文档中只有背景图层
+	the layer is locked	图层已锁定
+	the layer is locked, so Content-Aware Fill cannot fill it	图层已锁定，因此“内容识别填充”无法填充
+	the layer's group is locked, so Content-Aware Fill cannot add a layer to it	图层所在的组已锁定，因此“内容识别填充”无法向其中添加图层
+	too large	过大
 	unknown	未知
 	unknown type	未知类型
 	vector mask	矢量蒙版
 	violet	紫色
 	yellow	黄色
+	{char} is an invalid shortcut.  You can only use A-Z for tool shortcuts.	{char} 是无效的快捷键。工具快捷键只能使用 A-Z。
+	{count} stored slices past the first {max} were ignored	已忽略超出前 {max} 个切片的 {count} 个已存储切片
 	{dpi} pixels/inch	{dpi} 像素/英寸
+	{file} is not a gradient library (.grd)	{file} 不是渐变库 (.grd)
 	{index} of {total}	第 {index} 项，共 {total} 项
 	{label} is not available: {reason}	{label} 不可用：{reason}
 	{message} (notes: {n}; {warning})	{message}（备注：{n}；{warning}）
 	{message} into “{group}”	{message}，至“{group}”
+	{name} could not be read as an ICC profile: {error}	无法将 {name} 读取为 ICC 配置文件：{error}
+	{name} is not a device link profile.	{name} 不是设备链接配置文件。
+	{name} is not an abstract profile.	{name} 不是抽象配置文件。
+	{name} moved to {group}, position {position}.	{name} 已移至“{group}”，位置 {position}。
+	{name} moved to {list}, position {position}.	{name} 已移至“{list}”，位置 {position}。
 	{ok} written to {dir}	已将 {ok} 写入 {dir}
+	{preset}, {tool}	{preset}，{tool}
+	°	°
+	“{name}” was not exported: its replacement file was not found. Export the remaining data sets?	未能导出“{name}”：未找到其替换文件。是否导出其余数据组？
 @plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	已从 {file} 导入 {n} 个画笔
 @plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	已从 {file} 导入 {n} 个渐变
 @plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	已从 {file} 导入 {n} 个图案

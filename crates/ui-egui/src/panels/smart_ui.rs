@@ -165,6 +165,12 @@ pub fn open_editor(app: &mut PhotocraftApp, ctx: &egui::Context, layer: u64, sm:
             return;
         }
     };
+    if f.command == crate::spektra_ui::COMMAND {
+        if let Err(e) = crate::spektra_ui::open_smart_filter(app, &f.params, target) {
+            crate::notices::error(app, e);
+        }
+        return;
+    }
     match crate::adjust_dialog::open_smart_filter_checked(app, &f.command, &f.params, target.clone()) {
         Ok(_) => return,
         // The editor refuses these parameters (a CMYK Channel Mixer, #8047): say why instead of opening nothing.
@@ -181,6 +187,7 @@ pub fn open_editor(app: &mut PhotocraftApp, ctx: &egui::Context, layer: u64, sm:
         crate::notices::error(app, e);
     }
 }
+ 
 
 /// The command a hosted filter dialog's live preview runs ([`confirm_command`]'s): the Smart Filter
 /// blending command for the dialog `key` names (its Blending Options dialog),

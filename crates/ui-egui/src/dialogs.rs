@@ -565,6 +565,7 @@ pub(crate) const TAKERS: &[fn(&mut PhotocraftApp, &egui::Context)] = &[
     new_doc_ui::take,
     sizing::take,
     shape_dialog::take,
+    spektra_ui::take,
     guide_layout_ui::take,
     new_guide_ui::take,
     export_dialog::take,
@@ -613,6 +614,7 @@ pub fn run(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     crate::filter_dialog::reconcile_match_color(app);
     adjust_dialog::feed_gradient_map_reset(app);
     filter_preview_ui::feed(app, ui.ctx());
+    spektra_ui::feed(app, ui.ctx());
     crate::prefs_ui::feed(app);
     raw_options_ui::poll(app);
     alerts::feed_restored_warning(app, ui.ctx());
@@ -738,6 +740,9 @@ pub fn open_command_dialog(app: &mut PhotocraftApp, command: &str, label: &str) 
     if adjust_dialog::has_dialog(command) {
         return adjust_dialog::open(app, command);
     }
+    if command == spektra_ui::COMMAND {
+        return spektra_ui::open(app);
+    }
     if filter_dialog::has_dialog(command) {
         return filter_dialog::open(app, command);
     }
@@ -803,6 +808,11 @@ pub(crate) fn move_memories(prefs: &mut Preferences, host: &Host) {
         let Some(scope) = memory_destination(&key) else { continue };
         let Some(old) = prefs.dialogs.get(&key) else { continue };
         let mut value = without_nulls(old.clone());
+        if key == spektra_ui::COMMAND
+            && let Some(object) = value.as_object_mut()
+        {
+            object.remove("printChain");
+        }
         convert_blend_mode(&key, &mut value);
         if key == photocraft_engine::atn_cmds::CAF_WORKSPACE_PREFS {
             crate::caf_ui::recorded_to_workspace(&mut value);
@@ -958,6 +968,7 @@ pub(super) mod sizing;
 pub mod smart_filter_dialog;
 pub mod snapshot_dialog;
 pub(crate) mod solid_fill_ui;
+pub mod spektra_ui;
 pub mod stack_dialog;
 pub mod stroke_ui;
 pub mod targa_options_ui;

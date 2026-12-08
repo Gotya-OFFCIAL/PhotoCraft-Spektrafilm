@@ -301,7 +301,8 @@ fn document_derived(command: &str, key: &str) -> bool {
             | ("layer.layerStyle.globalLight", "angle" | "altitude")
             | ("edit.definePattern", "name")
             | ("layer.new.artboardFromLayers", "name" | "width" | "height")
-    ) || command == "type.warpText"
+    ) || (command == crate::spektra_ui::COMMAND && key == "printChain")
+        || command == "type.warpText"
         || command == "view.proofSetup"
 }
 
@@ -841,6 +842,9 @@ fn color_settings_greying(params: &[Param], fields: &DialogFields) -> Vec<Param>
 /// Opens `command`'s schema dialog using the current settings and editing target. The dialog's key
 /// is the command; Match Color captures its destination document and layer.
 pub fn open(app: &mut PhotocraftApp, command: &str) -> Result<DialogId, String> {
+    if command == crate::spektra_ui::COMMAND {
+        return crate::spektra_ui::open(app);
+    }
     // Render's drawings on a locked layer: an alert explains the lock instead of opening the dialog. The error
     // stays English for automation; the status bar translates it (`translated_refusal`).
     if let Some(message) = crate::enable_rules::locked_dialog_refusal(app, command) {

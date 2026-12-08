@@ -63,7 +63,7 @@ pub(crate) fn options_bar(app: &PhotocraftApp) -> u64 {
     // a command).
     let set = &app.workspaces.set;
     let right_end = (app.ui.palette.open, &set.current, set.saved.iter().map(|w| (&w.id, &w.name)).collect::<Vec<_>>());
-    version(app, (bar_view(app), sessions, shown, brush(app), colours(app), gesture, paths, right_end, app.session.prefs().workspace.narrow_options_bar()))
+    version(app, (bar_view(app), sessions, shown, brush(app), colours(app), gesture, paths, right_end, app.session.active_job().is_some(), crate::menus::is_enabled(app, crate::spektra_ui::COMMAND), app.session.prefs().workspace.narrow_options_bar()))
 }
 
 /// The version of the status bar: the readout's item and the zoom of the active canvas, the status message, the
@@ -202,6 +202,8 @@ fn chrome(app: &PhotocraftApp, extra: impl Hash) -> u64 {
     app.session.active_generation().hash(&mut hasher);
     app.session.active_layer_changes().hash(&mut hasher);
     (app.ui.mask_target, app.ui.vector_mask_target, app.ui.filter_mask_target, &app.ui.selected_path).hash(&mut hasher);
+    app.session.active().map(|st| st.revision).hash(&mut hasher);
+    app.session.active_job().is_some().hash(&mut hasher);
     app.ui.tool.hash(&mut hasher);
     extra.hash(&mut hasher);
     hasher.finish()
@@ -540,5 +542,57 @@ mod tests {
         let after = (options_bar(&app), panel(&app, "layers"), title_bar(&app), toolbar(&app));
         assert!(after.0 != before.0 && after.1 != before.1, "the options bar and the panels moved");
         assert_eq!((after.2, after.3), (before.2, before.3), "the title bar and the toolbar held");
+    }
+
+    #[test]
+    fn options_bar_version_moves_with_command_enablement_and_active_job() {
+        use std::sync::{
+            Arc,
+            atomic::{AtomicBool, Ordering},
+        };
+
+        let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
+        let _ = app.run("file.new", serde_json::json!({"width": 32, "height": 24})).unwrap();
+
+        let v_ready = options_bar(&app);
+        assert!(crate::menus::is_enabled(&app, crate::spektra_ui::COMMAND));
+
+        let _ = app.run("layer.new.group", serde_json::json!({})).unwrap();
+        assert!(!crate::menus::is_enabled(&app, crate::spektra_ui::COMMAND));
+        let v_group = options_bar(&app);
+        assert_ne!(v_group, v_ready, "selecting non-pixel group layer disables Spektra command and invalidates options_bar version");
+
+        let _ = app.run("layer.select", serde_json::json!({"layer": "Background"})).unwrap();
+        assert!(crate::menus::is_enabled(&app, crate::spektra_ui::COMMAND));
+        let v_pixel = options_bar(&app);
+        assert_ne!(v_pixel, v_group, "selecting pixel layer re-enables Spektra command and invalidates options_bar version");
+
+        let gate = Arc::new(AtomicBool::new(false));
+        let open = gate.clone();
+        let _ = app
+            .session
+            .start_job(
+                "test.bg",
+                serde_json::json!({}),
+                "Busy",
+                true,
+                move |ctx| {
+                    while !open.load(Ordering::Relaxed) {
+                        ctx.check()?;
+                        std::thread::sleep(std::time::Duration::from_millis(1));
+                    }
+                    Ok(())
+                },
+                |_, ()| Ok(serde_json::json!({})),
+            )
+            .unwrap();
+        let job_id = app.session.active_job().unwrap().id;
+        let v_busy = options_bar(&app);
+        assert_ne!(v_busy, v_pixel, "active background job invalidates options_bar version without changing doc revision");
+
+        gate.store(true, Ordering::Relaxed);
+        let _ = app.session.wait_job(job_id).unwrap();
+        assert!(app.session.active_job().is_none());
+        assert_eq!(options_bar(&app), v_pixel, "finishing no-op background job restores options_bar version");
     }
 }

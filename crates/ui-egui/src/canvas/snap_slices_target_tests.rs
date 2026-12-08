@@ -31,7 +31,7 @@ fn app_with_b() -> Box<PhotocraftApp> {
     app.sync_views();
     app.ui.tool = Tool::Move;
     app.ui.tool_options.move_auto_select = false;
-    app.ui.view.snap_to = SnapTo { guides: false, grid: false, layers: false, slices: true, document_bounds: false };
+    app.ui.view.snap_to = SnapTo { guides: false, grid: false, layers: false, slices: true, document_bounds: false, content: false };
     app.ui.view.extras = true;
     app.ui.view.show.slices = true;
     app

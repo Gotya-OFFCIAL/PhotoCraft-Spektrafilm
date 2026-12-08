@@ -376,7 +376,7 @@ fn run(app: &mut PhotocraftApp, id: &str, p: &Value) -> Result<Value, String> {
     if let Some(k) = id.strip_prefix("view.snapTo.") {
         if k == "all" || k == "none" {
             let on = k == "all";
-            app.ui.view.snap_to = SnapTo { guides: on, grid: on, layers: on, slices: on, document_bounds: on };
+            app.ui.view.snap_to = SnapTo { guides: on, grid: on, layers: on, slices: on, document_bounds: on, content: on };
             if on {
                 app.set_snap(true);
             }
@@ -386,7 +386,7 @@ fn run(app: &mut PhotocraftApp, id: &str, p: &Value) -> Result<Value, String> {
         // setters still change only their own flag, even while snapping is off.
         let choose_only = !app.active_snap() && p.get("on").is_none();
         let mut targets =
-            if choose_only { SnapTo { guides: false, grid: false, layers: false, slices: false, document_bounds: false } } else { app.ui.view.snap_to };
+            if choose_only { SnapTo { guides: false, grid: false, layers: false, slices: false, document_bounds: false, content: false } } else { app.ui.view.snap_to };
         let slot = snap_slot(&mut targets, k).ok_or("unknown Snap To item")?;
         let on = choose_only || flag_param(p, *slot);
         *slot = on;

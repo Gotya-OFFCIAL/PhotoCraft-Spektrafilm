@@ -82,6 +82,20 @@ pub(crate) fn canvas_key(app: &PhotocraftApp) -> (Option<PreviewRequest>, Option
 /// (`filter_preview_worker`); otherwise (web, tests, `PHOTOCRAFT_INLINE_JOBS`) it keeps the
 /// deterministic inline path (#1676), which also lets headless/CPU tests inspect previews
 /// without a GPU texture.
+/// The open Smart Filter adjustment editor with its Preview box on: its dialog id, the adjustment command, the
+/// captured Smart Filter target and the settings it would send. A plain adjustment dialog previews through
+/// `adjust_preview` instead.
+fn smart_adjust_preview(app: &PhotocraftApp) -> Option<(craft::ui::dialog::DialogId, String, serde_json::Value, serde_json::Value)> {
+    let open = crate::adjust_dialog::open_value(app)?;
+    let (_, captured) = open.smart_filter.as_ref()?;
+    let hosted = crate::adjust_dialog::hosted(app, open.id)?;
+    if !hosted.is_previewing() {
+        return None;
+    }
+    let params = crate::adjust_dialog::smart_filter_params(app, open, hosted.value(), hosted.edited()).ok()?;
+    Some((open.id, open.command.clone(), captured.clone(), params))
+}
+
 pub(crate) fn ensure_filter_preview(app: &mut PhotocraftApp, idx: usize, ctx: &egui::Context) -> Option<(u32, u64, [u32; 2])> {
     // Alt+P toggles the Calculations dialog's Preview box: the pinned framework draws the box but keys no
     // shortcut to it, and the canvas pass is where a live preview is asked for (#14530).
@@ -97,7 +111,12 @@ pub(crate) fn ensure_filter_preview(app: &mut PhotocraftApp, idx: usize, ctx: &e
         return None;
     }
     // The open dialog with its Preview box on, whichever family hosts it; its key is the command.
-    let (id, cmd, params) = if let Some(request) = adjust_request(app) {
+    let (id, cmd, params) = if let Some((id, key, captured, params)) = smart_adjust_preview(app) {
+        let (cmd, params) = crate::smart_filter_dialog::params_command(app, &captured, &key, params).ok()?;
+        (id, cmd, params)
+    } else if let Some((id, cmd, params)) = crate::spektra_ui::preview_request(app) {
+        (id, cmd, params)
+    } else if let Some(request) = adjust_request(app) {
         request
     } else {
         let (id, key, dialog_fields, fields) = {

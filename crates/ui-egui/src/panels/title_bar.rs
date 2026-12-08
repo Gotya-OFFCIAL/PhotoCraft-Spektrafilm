@@ -43,7 +43,7 @@ fn title_text_for(app: &PhotocraftApp, identity: crate::os_window::LaunchIdentit
     let document = active.map(|d| (d.doc.name.as_str(), d.is_dirty()));
     let mark = active.map(|d| crate::canvas::tabs::copyright_prefix(app, d)).unwrap_or_default();
     crate::channel_titles::drawn_title(
-        crate::os_window::name_for(identity),
+        display_name_for(identity),
         document,
         app.session.prefs().interface.show_file_name_in_title,
         identity == crate::os_window::LaunchIdentity::NightlyV1,
@@ -62,7 +62,24 @@ fn window_title_for(app: &PhotocraftApp, identity: crate::os_window::LaunchIdent
     let active = app.session.active();
     let document = active.map(|d| (d.doc.name.as_str(), d.is_dirty()));
     let mark = active.map(|d| crate::canvas::tabs::copyright_prefix(app, d)).unwrap_or_default();
-    crate::channel_titles::os_title(crate::os_window::name_for(identity), document, app.session.prefs().interface.show_file_name_in_title, mark)
+    crate::channel_titles::os_title(display_name_for(identity), document, app.session.prefs().interface.show_file_name_in_title, mark)
+}
+
+/// The display name for the active launch channel: Stable honours `PHOTOCRAFT_APP_TITLE`
+/// (via [`app_name`]), while Nightly always keeps its channel name.
+pub fn display_name_for(identity: crate::os_window::LaunchIdentity) -> &'static str {
+    match identity {
+        crate::os_window::LaunchIdentity::Stable => app_name(),
+        crate::os_window::LaunchIdentity::NightlyV1 => crate::os_window::name_for(identity),
+    }
+}
+
+/// The brand used in the title strip and the OS window title: `PHOTOCRAFT_APP_TITLE`
+/// overrides the default "PhotoCraft" (custom deployments that install the app under
+/// their own product name set it; the value is read once per process).
+pub fn app_name() -> &'static str {
+    static NAME: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    NAME.get_or_init(|| std::env::var("PHOTOCRAFT_APP_TITLE").unwrap_or_else(|_| "PhotoCraft".into()))
 }
 
 #[cfg(test)]

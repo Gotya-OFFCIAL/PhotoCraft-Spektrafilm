@@ -186,7 +186,7 @@ fn native_options(frame: &Frame) -> eframe::NativeOptions {
     let viewport = egui::ViewportBuilder::default().with_icon(app_icon::viewport_icon(std::env::current_exe().ok().as_deref()));
     let viewport = viewport
         .with_app_id(os_window::app_id())
-        .with_title(os_window::name_for(os_window::identity()))
+        .with_title(photocraft_ui_egui::panels::display_name_for(os_window::identity()))
         .with_inner_size([1440.0, 900.0])
         .with_min_inner_size(MIN_WINDOW_SIZE)
         .with_drag_and_drop(true);
@@ -711,7 +711,7 @@ fn main() -> eframe::Result {
         move || nightly_session::finish_once(&shared, shown.load(std::sync::atomic::Ordering::Relaxed))
     };
     let result = eframe::run_native(
-        os_window::name_for(os_window::identity()),
+        photocraft_ui_egui::panels::display_name_for(os_window::identity()),
         options,
         Box::new(move |cc| {
             created_in_callback.store(true, std::sync::atomic::Ordering::Relaxed);

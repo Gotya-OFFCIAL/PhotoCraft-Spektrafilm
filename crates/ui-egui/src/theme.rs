@@ -877,7 +877,8 @@ impl Tokens {
 
     /// Tokens for the active theme (stored in egui's context data by [`apply`]).
     pub fn get(ctx: &egui::Context) -> Tokens {
-        ctx.data(|d| d.get_temp::<Tokens>(egui::Id::unique("photocraft-theme"))).unwrap_or_else(|| AppTheme::studio().tokens())
+        let t = ctx.data(|d| d.get_temp::<Tokens>(egui::Id::unique("photocraft-theme"))).unwrap_or_else(|| AppTheme::studio().tokens());
+        apply_spektra_override(t)
     }
 
     /// Thin RGB outlines; the filled bands use the same hues with subdued coverage.
@@ -1144,12 +1145,113 @@ pub fn mono(size: f32) -> FontId {
     FontId::monospace(size)
 }
 
+const SPEKTRA_THEME_JSON: &str = r##"{
+  "schema": "craft-design-theme",
+  "schema_version": 1,
+  "id": "spektra.darkroom",
+  "name": "Spektra Darkroom",
+  "version": 1,
+  "variants": "dark",
+  "contrast_intent": "standard",
+  "seeds": {
+    "accent": "#e1a95f",
+    "neutral": "#262625",
+    "status": {
+      "bad": "#e85a56",
+      "good": "#72c472",
+      "info": "#6aa0e8",
+      "warn": "#e8b454"
+    }
+  },
+  "shape": {
+    "button_radius": 6.0
+  },
+  "dark": {
+    "accent.border": "#e1a95f8c",
+    "accent.soft": "#e1a95f2e",
+    "accent.solid": "#e1a95f",
+    "accent.strong": "#e1a95f",
+    "accent.text": "#ebb975",
+    "caption.close_hover": "#c42b1c",
+    "caption.close_text": "#ffffff",
+    "data.scope": "#1e1f1e",
+    "line.border": "#3a3b39",
+    "line.control_edge": "#4a4b49",
+    "line.divider": "#343533",
+    "state.hover": "#3b3b3a",
+    "state.pressed": "#4a4a48",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "status.bad.fg": "#ee6b66",
+    "status.warn.fg": "#f0be5a",
+    "surface.background": "#20201f",
+    "surface.canvas": "#1a1a19",
+    "surface.canvas_pattern": "#30302e",
+    "surface.chrome": "#262625",
+    "surface.panel": "#2d2d2c",
+    "surface.shadow": "#00000099",
+    "surface.sunken": "#1e1f1e",
+    "text.muted": "#c8c5be",
+    "text.normal": "#f9f7f3",
+    "text.on_accent": "#141210",
+    "text.on_strong": "#141210"
+  }
+}"##;
+
+/// Framework design-theme definition for PhotoCraft-Spektrafilm's warm charcoal & amber darkroom palette.
+pub(crate) fn spektra_theme_def() -> Option<Arc<ThemeDef>> {
+    static DEF: std::sync::LazyLock<Option<Arc<ThemeDef>>> = std::sync::LazyLock::new(|| {
+        craft::theme::format::parse(SPEKTRA_THEME_JSON.as_bytes()).ok().map(|f| Arc::new(f.theme))
+    });
+    DEF.clone()
+}
+
+/// Apply SpektraLab's warm darkroom colors to any dark [`Tokens`] instance.
+pub(crate) fn spektra_tokens(mut t: Tokens) -> Tokens {
+    if t.dark() {
+        // Aligned pixel-for-pixel with `SPEKTRA_THEME_JSON` and the signature SpektraLab warm darkroom palette.
+        t.chrome = Color32::from_rgb(38, 38, 37);
+        t.dock = Color32::from_rgb(32, 32, 31);
+        t.card = Color32::from_rgb(45, 45, 44);
+        t.card_border = Color32::from_rgb(58, 59, 57);
+        t.canvas = Color32::from_rgb(26, 26, 25);
+        t.field = Color32::from_rgb(30, 31, 30);
+        t.field_border = Color32::from_rgb(74, 75, 73);
+        t.hover = Color32::from_rgb(59, 59, 58);
+        t.pressed = Color32::from_rgb(74, 74, 72);
+        t.text = Color32::from_rgb(249, 247, 243);
+        t.text_dim = Color32::from_rgb(200, 197, 190);
+        t.text_faint = Color32::from_rgb(142, 140, 134);
+        t.icon = Color32::from_rgb(232, 230, 225);
+        t.accent = Color32::from_rgb(225, 169, 95);
+        t.accent_soft = Color32::from_rgba_unmultiplied(225, 169, 95, 46);
+        t.accent_border = Color32::from_rgb(225, 169, 95);
+        t.accent_text = Color32::from_rgb(235, 185, 117);
+        t.separator = Color32::from_rgb(52, 53, 51);
+        t.primary_bg = Color32::from_rgb(225, 169, 95);
+        t.primary_text = Color32::from_rgb(20, 18, 16);
+        t.tab_strip = Color32::from_rgb(32, 32, 31);
+        t.row_selected = Color32::from_rgb(68, 67, 64);
+        t.histogram_bg = Color32::from_rgb(30, 31, 30);
+    }
+    t
+}
+
+/// Override dark-mode theme tokens with SpektraLab's warm darkroom palette when running under the Spektra brand.
+fn apply_spektra_override(t: Tokens) -> Tokens {
+    if crate::panels::brand::is_spektra() {
+        spektra_tokens(t)
+    } else {
+        t
+    }
+}
+
 /// Apply a theme to egui's global style and publish its tokens.
 pub fn apply(ctx: &egui::Context, theme: &AppTheme) {
     // Keep native windows at SystemDefault so macOS continues reporting OS appearance changes,
     // including when an integration or restored egui state pinned its own theme preference.
     ctx.set_theme(egui::ThemePreference::System);
-    let t = theme.tokens();
+    let t = apply_spektra_override(theme.tokens());
     ctx.data_mut(|d| d.insert_temp(egui::Id::unique("photocraft-theme"), t));
     let mut v = if t.dark() { Visuals::dark() } else { Visuals::light() };
     v.panel_fill = t.chrome;

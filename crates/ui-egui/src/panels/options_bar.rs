@@ -99,12 +99,20 @@ pub(crate) fn edit_key(app: &PhotocraftApp) -> (Option<End>, bool) {
 ///
 /// Each pass applies the commit or cancel its own bar took; a second pass of a frame applies none of the first pass's.
 pub fn options_bar(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
+    options_bar_with_brand(app, ui, crate::panels::brand::is_spektra());
+}
+
+pub(crate) fn options_bar_with_brand(app: &mut PhotocraftApp, ui: &mut egui::Ui, is_spektra: bool) {
     let tool = app.ui.tool;
     let ending = ending(app, tool);
     // The bar's right end stays for every tool. It reads only copies of the app's state: the body holds the app.
     let searching = app.ui.palette.open;
     let workspaces = crate::workspace_ui::switcher_entries(&app.workspaces.set);
     let mut ends = Vec::new();
+    let show_spektra = is_spektra && app.session.active().is_some();
+    let active_job = show_spektra && app.session.active_job().is_some();
+    let spektra_enabled = show_spektra && !active_job && crate::menus::is_enabled(app, crate::spektra_ui::COMMAND);
+    let mut open_spektra = false;
     let mut bar = Bar::new(tl!("Options").to_owned(), BarKind::Options);
     if let Some(ending) = &ending {
         bar = bar.commit_cancel(ending.commit.clone(), ending.cancel.clone());
@@ -115,6 +123,9 @@ pub fn options_bar(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     let share_enabled = app.session.active().is_some();
     let mut share_clicked = false;
     bar = bar.trailing(|ui, _| {
+        if show_spektra && spektra_darkroom_pill(ui, spektra_enabled, active_job) {
+            open_spektra = true;
+        }
         if crate::export_dialog::share_supported() {
             share_button(ui, share_enabled, &mut share_clicked);
         }
@@ -134,6 +145,12 @@ pub fn options_bar(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
             RightEnd::Search => run_menu_command(app, ui.ctx(), "edit.search"),
             RightEnd::Workspace(pick) => run_menu_command(app, ui.ctx(), &pick.command()),
         }
+    }
+    if open_spektra
+        && !craft::ui::runtime::measure::active(ui.ctx())
+        && let Err(e) = crate::menus::invoke(app, ui.ctx(), crate::spektra_ui::COMMAND, json!({}))
+    {
+        app.ui.status = e;
     }
 }
 
@@ -184,6 +201,51 @@ fn share_button(ui: &mut egui::Ui, enabled: bool, clicked: &mut bool) {
             *clicked = true;
         }
     });
+
+}
+
+/// Crisp capsule entry point at the far right of the options bar for SpektraFilm Darkroom Studio.
+/// Returns `true` when clicked while enabled.
+fn spektra_darkroom_pill(ui: &mut egui::Ui, enabled: bool, active_job: bool) -> bool {
+    let t = crate::theme::Tokens::get(ui.ctx());
+    let (fg, bg_normal, bg_hover, border) = if !enabled {
+        (t.text_faint, t.field, t.field, t.separator)
+    } else if t.dark() {
+        let a = t.accent;
+        (
+            a,
+            egui::Color32::from_rgba_unmultiplied(a.r(), a.g(), a.b(), 22),
+            egui::Color32::from_rgba_unmultiplied(a.r(), a.g(), a.b(), 46),
+            egui::Color32::from_rgba_unmultiplied(a.r(), a.g(), a.b(), 180),
+        )
+    } else {
+        (t.accent_text, t.accent_soft, t.hover, t.accent_border)
+    };
+    let pill_label = "✦ SpektraFilm 胶片暗房";
+    let font = crate::theme::semibold(11.5);
+    let galley = ui.painter().layout_no_wrap(pill_label.into(), font.clone(), fg);
+    let row_h = ui.spacing().interact_size.y.max(22.0);
+    let pill_w = galley.size().x + 18.0;
+    let sense = if enabled { egui::Sense::click() } else { egui::Sense::hover() };
+    let (alloc_rect, mut resp) = ui.allocate_exact_size(egui::vec2(pill_w, row_h), sense);
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, enabled, pill_label));
+    if enabled {
+        resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
+    }
+    let tip = if enabled {
+        "打开 SpektraFilm 81 波长光谱胶片与暗房印相工作台 (Filter › SpektraFilm › Film Simulation…)"
+    } else if active_job {
+        "后台处理进行中，完成后即可进入 SpektraFilm 胶片暗房"
+    } else {
+        "请先选中像素图层或智能对象图层以启用光谱胶片暗房"
+    };
+    resp = resp.on_hover_text(tip);
+    let pill_rect = egui::Rect::from_center_size(alloc_rect.center(), egui::vec2(pill_w, 22.0));
+    let bg = if enabled && resp.hovered() { bg_hover } else { bg_normal };
+    ui.painter().rect_filled(pill_rect, egui::CornerRadius::same(99), bg);
+    ui.painter().rect_stroke(pill_rect, egui::CornerRadius::same(99), egui::Stroke::new(1.0, border), egui::StrokeKind::Inside);
+    ui.painter().text(pill_rect.center(), egui::Align2::CENTER_CENTER, pill_label, font, fg);
+    enabled && resp.clicked()
 }
 
 /// Runs the ending the bar's commit or cancel button asked for.
@@ -542,3 +604,6 @@ mod options_bar_workspace_switcher_tests;
 #[cfg(test)]
 #[path = "options_bar/history_brush_indexed_mode_menu_tests.rs"]
 mod history_brush_indexed_mode_menu_tests;
+#[cfg(test)]
+#[path = "options_bar/spektra_button_tests.rs"]
+mod spektra_button_tests;

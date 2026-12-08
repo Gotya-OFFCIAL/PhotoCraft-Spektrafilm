@@ -23,7 +23,7 @@ pub mod apply_data_set_ui;
 pub(crate) mod blend_preview;
 #[cfg(test)]
 mod blend_rows_tests;
-pub(super) mod brand;
+pub(crate) mod brand;
 pub mod brush_panel;
 pub mod brush_preview;
 pub mod brush_sections;
@@ -84,7 +84,7 @@ pub(crate) use layers_tree::listed_filter;
 pub use options_bar::options_bar;
 pub(crate) use status_bar::document_window_status;
 pub use status_bar::status_bar;
-pub use title_bar::{title_bar, window_title};
+pub use title_bar::{app_name, display_name_for, title_bar, window_title};
 #[cfg(test)]
 use toolbar::color_chips;
 pub use toolbar::toolbar;

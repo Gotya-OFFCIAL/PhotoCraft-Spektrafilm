@@ -39,6 +39,8 @@ struct Key {
     equal_gaps: bool,
     /// Whether the user slices' edges are targets (see [`snaps_to_slices`]).
     slices: bool,
+    /// Crop tool content-edge snapping active.
+    content: bool,
 }
 
 /// The last built targets, kept at `PhotocraftApp::snap_cache`.
@@ -226,6 +228,7 @@ fn build(
     start: Option<[f64; 4]>,
     equal_gaps: bool,
     slices: bool,
+    content: bool,
 ) -> SnapTargets {
     let doc = &st.doc;
     let bounds = Rect::new(0.0, 0.0, doc.size.width as f64, doc.size.height as f64);
@@ -281,6 +284,9 @@ fn build(
             t.add_rect(Rect::new(b.x0 as f64, b.y0 as f64, b.x1 as f64, b.y1 as f64), SnapKind::Selection, SnapKind::Selection);
         }
     }
+    if options.on && content {
+        add_content_edges(&mut t, doc);
+    }
     t
 }
 
@@ -332,6 +338,7 @@ fn targets_from(app: &PhotocraftApp, idx: usize, exclude: &[LayerId], options: S
         (generation, generation != 0 && photocraft_text::try_shared().is_some())
     });
     let slices = app.session.active_index() == Some(idx) && snaps_to_slices(app);
+    let content = app.ui.view.snap_to.content && app.session.active_index() == Some(idx) && app.ui.tool == Tool::Crop;
     let key = Key {
         doc: st.doc.id,
         revision: st.revision,
@@ -342,14 +349,76 @@ fn targets_from(app: &PhotocraftApp, idx: usize, exclude: &[LayerId], options: S
         start,
         equal_gaps,
         slices,
+        content,
     };
     let mut cache = app.snap_cache.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     if let Some(c) = cache.as_ref().filter(|c| c.key == key) {
         return c.targets.clone();
     }
-    let targets = Arc::new(build(st, &options, exclude, grid, start, equal_gaps, slices));
+    let targets = Arc::new(build(st, &options, exclude, grid, start, equal_gaps, slices, content));
     *cache = Some(SnapCache { key, targets: targets.clone() });
     targets
+}
+
+/// Scans the flattened composite (bounded to 512 px longest edge) to register dominant content edges
+/// for Crop snapping when View › Snap To › Content is enabled.
+fn add_content_edges(t: &mut SnapTargets, doc: &photocraft_doc::Document) {
+    let dw = doc.size.width;
+    let dh = doc.size.height;
+    if dw < 3 || dh < 3 {
+        return;
+    }
+    const MAX_SCAN: u32 = 512;
+    let (sw, sh, buf) = if dw.max(dh) <= MAX_SCAN {
+        (dw, dh, photocraft_compose::flatten(doc))
+    } else {
+        let scale = f64::from(MAX_SCAN) / f64::from(dw.max(dh));
+        let sw = ((f64::from(dw) * scale).round() as u32).clamp(3, MAX_SCAN);
+        let sh = ((f64::from(dh) * scale).round() as u32).clamp(3, MAX_SCAN);
+        (sw, sh, photocraft_compose::render_reduced(doc, sw, sh))
+    };
+    let sw_u = sw as usize;
+    let sh_u = sh as usize;
+    if buf.px.len() < sw_u * sh_u {
+        return;
+    }
+    let sx = f64::from(dw) / f64::from(sw);
+    let sy = f64::from(dh) / f64::from(sh);
+    let luma = |p: [f32; 4]| (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) * p[3];
+    let delta = |a: [f32; 4], b: [f32; 4]| (luma(a) - luma(b)).abs() + (a[3] - b[3]).abs();
+    let extract = |vertical: bool, count: usize, cross: usize, scale_pos: f64| -> Vec<f64> {
+        let (step_main, step_cross) = if vertical { (1usize, sw_u) } else { (sw_u, 1usize) };
+        let mut scores = vec![0.0f64; count];
+        for i in 1..count {
+            let mut sum = 0.0f64;
+            for j in 0..cross {
+                let idx = j * step_cross + i * step_main;
+                let d = f64::from(delta(buf.px[idx], buf.px[idx - step_main]));
+                if d > 0.06 {
+                    sum += d;
+                }
+            }
+            scores[i] = sum;
+        }
+        let max_score = scores.iter().copied().fold(0.0f64, f64::max);
+        let min_threshold = (max_score * 0.2).max(1.5);
+        let mut peaks: Vec<(usize, f64)> = (1..count)
+            .filter(|&i| {
+                let s = scores[i];
+                s >= min_threshold && s >= scores[i - 1] && (i + 1 >= count || s > scores[i + 1] || (s - scores[i + 1]).abs() < 1e-6)
+            })
+            .map(|i| (i, scores[i]))
+            .collect();
+        peaks.sort_by(|a, b| b.1.total_cmp(&a.1));
+        peaks.truncate(24);
+        peaks.into_iter().map(|(i, _)| i as f64 * scale_pos).collect()
+    };
+    for pos in extract(true, sw_u, sh_u, sx) {
+        t.add(SnapTarget::new(Axis::Y, pos, SnapKind::Bounds));
+    }
+    for pos in extract(false, sh_u, sw_u, sy) {
+        t.add(SnapTarget::new(Axis::X, pos, SnapKind::Bounds));
+    }
 }
 
 /// The canvas `Snap` of document `idx`: View › Snap To over its targets, without the layers a drag moves, on the

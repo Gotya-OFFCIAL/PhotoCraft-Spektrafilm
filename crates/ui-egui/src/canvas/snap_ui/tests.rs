@@ -365,3 +365,42 @@ fn moving_selected_pixels_snaps_to_a_linked_layer() {
     assert_eq!(sel, Some(80), "snapped to the linked layer's top");
     assert_eq!(child_bounds(&app, "linked").y0, 120, "the linked layer stayed put");
 }
+
+/// View › Snap To › Content: the Crop tool's frame snaps to the image's own edges.
+#[test]
+fn crop_frame_snaps_to_content_edges() {
+    let run_trial = |content_snap: bool| {
+        let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), crate::Services::default());
+        app.run("file.new", json!({"width": 400, "height": 300, "background": "white"})).unwrap();
+        app.run("select.rect", json!({"x": 150, "y": 100, "width": 100, "height": 100})).unwrap();
+        app.run("edit.fill", json!({"color": "#000000"})).unwrap();
+        app.run("select.deselect", json!({})).unwrap();
+        app.sync_views();
+        app.ui.views[0].zoom = 1.0;
+        app.ui.views[0].clear_pending();
+        app.ui.tool = Tool::Crop;
+        app.ui.tool_options.crop.shield.classic_mode = true;
+        app.ui.tool_options.crop.shield.auto_center_preview = false;
+        app.ui.extras.snap = true;
+        // Layer edges and grid off: the block's edges then reach the pointer only via content snapping.
+        app.ui.view.snap_to.layers = false;
+        app.ui.view.snap_to.grid = false;
+        app.ui.view.snap_to.content = content_snap;
+        crate::tools::crop_ui::each_pass(&mut app);
+        crate::canvas::testing::frame(&mut app);
+        let m = egui::Modifiers::NONE;
+        tool_event(&mut app, ToolEvent::Move { x: 50.0, y: 50.0, pressure: 1.0 }, m);
+        tool_event(&mut app, ToolEvent::Down { x: 50.0, y: 50.0, pressure: 1.0 }, m);
+        tool_event(&mut app, ToolEvent::Move { x: 100.0, y: 150.0, pressure: 1.0 }, m);
+        let res = tool_event_response(&mut app, ToolEvent::Move { x: 154.0, y: 250.0, pressure: 1.0 }, m);
+        let rect = crate::crop_ui::frame(&app).expect("a drawn frame").rect;
+        tool_event(&mut app, ToolEvent::Up { x: 154.0, y: 250.0 }, m);
+        (rect, res.snapped)
+    };
+    let (rect, snapped) = run_trial(true);
+    assert!((rect.x1 - 150.0).abs() < 1.0, "the corner snapped to the content edge: {rect:?}");
+    assert_eq!(rect.y1, 250.0, "{rect:?}");
+    assert!(snapped.iter().any(|l| l.along == Axis::Y && (l.position - 150.0).abs() < 1.0), "{snapped:?}");
+    let (rect, _) = run_trial(false);
+    assert_eq!(rect.x1, 154.0, "Content off keeps the pointer: {rect:?}");
+}

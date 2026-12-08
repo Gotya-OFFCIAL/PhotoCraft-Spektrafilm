@@ -176,13 +176,14 @@ fn document_point(picture: Pos2, k: u32) -> [f64; 2] {
 }
 
 /// Whether the dialog of `command` gets the preview pane: Filter menu dialogs, as in Photoshop. Image › Rotation ›
-/// Arbitrary and the adjustment dialogs keep only the on-canvas preview, and Select and Mask is a workspace.
+/// Arbitrary and the adjustment dialogs keep only the on-canvas preview, Select and Mask is a workspace,
+/// and SpektraFilm renders its own darkroom viewfinder.
 pub(crate) fn shows(command: &str) -> bool {
-    command.starts_with("filter.")
+    command.starts_with("filter.") && command != crate::spektra_ui::COMMAND
 }
 
 /// A composite as monitor pixels, matching the canvas (`canvas::display_image`).
-fn upload(ctx: &egui::Context, app: &PhotocraftApp, name: &str, doc: &Document) -> egui::TextureHandle {
+pub(crate) fn upload(ctx: &egui::Context, app: &PhotocraftApp, name: &str, doc: &Document) -> egui::TextureHandle {
     // Reduce only the display texture when a full-resolution result exceeds the device limit.
     // The cached document and the pane's document-pixel coordinates stay at full size.
     let factor = texture_factor(doc.size.width, doc.size.height, ctx.input(|i| i.max_texture_side));

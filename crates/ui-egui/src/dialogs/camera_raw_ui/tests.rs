@@ -236,7 +236,7 @@ fn worker_preview_matches_the_synchronous_render_and_ends_on_the_latest_settings
     // The runtime owns the real job; its published pixels must also match the synchronous proxy calculation.
     let synchronous = session(&app).source.proxy_job(&now).run();
     assert_eq!(processed(&app), synchronous.px, "the real worker develops exactly the same proxy pixels");
-    assert_eq!(session(&app).source.developed().unwrap().after_histogram.channels, synchronous.histogram.channels);
+    assert_eq!(session(&app).source.developed().unwrap().after_histogram.channels, RgbHistogram::from_rgba(&synchronous.px).channels);
     assert!(craft::ui::runtime::pending::finish_jobs(&ctx, std::time::Duration::from_secs(30)), "all actual preview jobs have terminated");
     assert_eq!(
         last["histogram"],
@@ -465,12 +465,13 @@ std::thread_local! {
 /// that open raws take turns: a parallel test's open would otherwise evict the decode another
 /// test is about to take. The turn is held until the test's thread ends (nextest runs each test
 /// in its own process, where this costs nothing).
-fn raw_app() -> (Box<PhotocraftApp>, Vec<u8>) {
+pub(super) fn raw_app() -> (Box<PhotocraftApp>, Vec<u8>) {
     raw_app_with_files(None)
 }
 
-fn raw_app_with_files(files: Option<Arc<dyn craft::host::Files>>) -> (Box<PhotocraftApp>, Vec<u8>) {
-    use photocraft_raw::testgen::{DngSpec, mosaic, scene};
+/// Takes the raw-open turn for the rest of this test's thread: raw opens of tests running side by side share the
+/// decode cache, so each test that opens raws holds the one turn every such fixture takes.
+pub(super) fn hold_raw_open_turn() {
     static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
     RAW_OPEN_TURN.with(|held| {
         let mut held = held.borrow_mut();
@@ -478,6 +479,11 @@ fn raw_app_with_files(files: Option<Arc<dyn craft::host::Files>>) -> (Box<Photoc
             *held = Some(TURN.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
         }
     });
+}
+
+fn raw_app_with_files(files: Option<Arc<dyn craft::host::Files>>) -> (Box<PhotocraftApp>, Vec<u8>) {
+    use photocraft_raw::testgen::{DngSpec, mosaic, scene};
+    hold_raw_open_turn();
     let services = crate::Services {
         import: Some(Box::new(|name: &str, b: &[u8], opts: &photocraft_io::ImportOptions| {
             photocraft_io::import_with_options(name, b, opts).map(|r| (r.document, r.warnings)).map_err(|e| e.to_string())
@@ -733,7 +739,7 @@ fn several_raws_share_the_dialog_and_keep_their_own_settings() {
     menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"contrast": 30}}})).unwrap().unwrap();
     filmstrip::show_raw(&mut app, &ctx, 0).unwrap();
     assert_eq!(shown(&app).exposure, 1.0, "back to the first, as it was left");
-    let r = menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"commit": true}})).unwrap().unwrap();
+    let r = menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"selectAll": true}, "commit": true}})).unwrap().unwrap();
     assert_eq!(r["opened"].as_array().map(Vec::len), Some(3), "{r}");
     assert!(app.raw_shelf.is_empty() && app.raw.is_none());
     assert_eq!(app.session.documents().len(), 3, "the never-shown third opens too");
@@ -764,7 +770,7 @@ fn a_raw_that_fails_to_open_stays_in_the_filmstrip_with_its_settings() {
     app.raw_shelf[1].kept = Some((kept.clone(), CameraRaw::default()));
     filmstrip::open_held(&mut app, &ctx, 0).unwrap();
     menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"exposure": 1.0}}})).unwrap().unwrap();
-    let r = menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"commit": true}})).unwrap().unwrap();
+    let r = menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"selectAll": true}, "commit": true}})).unwrap().unwrap();
     assert_eq!(r["opened"].as_array().map(Vec::len), Some(2), "one and three open: {r}");
     let left: Vec<_> = app.raw_shelf.iter().map(|h| h.raw.document).collect();
     assert_eq!(left, vec![ids[1]], "only the failed raw stays in the filmstrip");
@@ -777,7 +783,7 @@ fn a_raw_that_fails_to_open_stays_in_the_filmstrip_with_its_settings() {
     app.open_bytes("four.dng", &dng).unwrap();
     app.raw_shelf[1].raw.bytes = Some(std::sync::Arc::new(b"not a raw file either".to_vec()));
     app.raw_shelf[1].kept = Some((kept.clone(), CameraRaw::default()));
-    assert!(menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"commit": true}})).unwrap().is_err());
+    assert!(menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"selectAll": true}, "commit": true}})).unwrap().is_err());
     assert_eq!(app.raw_shelf.len(), 2, "both raws stay in the filmstrip");
     assert!(app.raw.is_some(), "and the dialog stays open");
     // Cancel still closes every raw in it.
@@ -842,7 +848,7 @@ fn a_raw_whose_background_develop_fails_comes_back_to_the_filmstrip() {
     filmstrip::open_held(&mut app, &ctx, 0).unwrap();
     menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"exposure": 1.0}}})).unwrap().unwrap();
     app.background_jobs = true;
-    let r = menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"commit": true}})).unwrap().unwrap();
+    let r = menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"selectAll": true}, "commit": true}})).unwrap().unwrap();
     assert_eq!(r["opened"].as_array().map(Vec::len), Some(2), "both started: {r}");
     assert!(app.raw_shelf.is_empty());
     for _ in 0..3000 {
@@ -885,8 +891,18 @@ fn auto_tone_of_a_never_shown_raw_matches_the_dialogs() {
         }
     }
     let method = photocraft_io::raw::Demosaic::Ahd;
-    let mut raw =
-        RawOpen { document, name: "pattern.dng".into(), path: None, bytes: None, decoded: None, developed_with: method, demosaic: method, crop: None };
+    let mut raw = RawOpen {
+        document,
+        name: "pattern.dng".into(),
+        path: None,
+        bytes: None,
+        decoded: None,
+        developed_with: method,
+        demosaic: method,
+        crop: None,
+        marks: Default::default(),
+        trash: false,
+    };
     let (unshown, _) = filmstrip::first_settings(&app, &mut raw);
     open_raw(&mut app, &ctx, raw).unwrap();
     let current = shown(&app);
@@ -928,7 +944,9 @@ fn cancel_closes_the_raw_and_the_preference_skips_the_dialog() {
                 developed_with: Default::default(),
                 demosaic: Default::default(),
                 decoded: None,
-                crop: None
+                crop: None,
+                marks: Default::default(),
+                trash: false,
             }
         )
         .is_err()
@@ -1101,7 +1119,7 @@ const LIGHTROOM_SIDECAR: &str = r#"<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="
 /// `raw_app` whose `write` service records what it is asked to write, and a raw file in a fresh
 /// folder with `sidecar` beside it when given. Returns the app, the raw's bytes, the folder,
 /// the raw's path and the recorded writes.
-fn raw_with_sidecar(tag: &str, sidecar: Option<&str>) -> (Box<PhotocraftApp>, Vec<u8>, std::path::PathBuf, String, Written) {
+pub(super) fn raw_with_sidecar(tag: &str, sidecar: Option<&str>) -> (Box<PhotocraftApp>, Vec<u8>, std::path::PathBuf, String, Written) {
     raw_with_sidecar_and_files(tag, sidecar, None)
 }
 
@@ -1237,7 +1255,7 @@ fn filmstrip_raws_open_with_their_sidecar_crops() {
     filmstrip::open_held(&mut app, &ctx, 0).unwrap();
     filmstrip::show_raw(&mut app, &ctx, 1).unwrap();
     filmstrip::show_raw(&mut app, &ctx, 0).unwrap();
-    let r = menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"commit": true}})).unwrap().unwrap();
+    let r = menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"selectAll": true}, "commit": true}})).unwrap().unwrap();
     assert_eq!(r["opened"].as_array().map(Vec::len), Some(3), "{r}");
     let sizes: Vec<_> = app.session.documents().iter().map(|st| (st.doc.size.width, st.doc.size.height)).collect();
     assert_eq!(sizes, vec![(24, 16); 3], "shown, shown and left, and never shown: all cropped");
@@ -1737,6 +1755,8 @@ fn a_pathless_png_keeps_no_bytes() {
 #[path = "sidecar_choice_tests.rs"]
 mod sidecar_choice_tests;
 
+#[path = "raw_ratings_tests.rs"]
+mod raw_ratings_tests;
 #[test]
 fn raw_develop_stays_in_main_window_when_os_viewports_are_enabled() {
     let (mut app, dng) = raw_app();
@@ -1790,204 +1810,5 @@ fn raw_develop_stays_in_main_window_when_os_viewports_are_enabled() {
     assert!(has_large_layer, "RAW Develop should occupy the main window (1440x900)");
 }
 
-#[test]
-fn acr_white_balance_eyedropper_neutralizes_color_cast() {
-    use super::acr_workspace::compute_wb_from_rgb;
 
-    // Warm sample (excess red, low blue) must yield negative temperature (cooler).
-    let (temp_warm, tint_warm) = compute_wb_from_rgb([0.55, 0.42, 0.30]).expect("valid warm sample");
-    assert!(temp_warm < -20.0 && temp_warm >= -100.0, "expected cool shift, got temp={temp_warm}");
-    assert!(tint_warm.abs() <= 100.0);
 
-    // Check inverse property against white_balance_gains: gains * sample produces nearly equal channels.
-    let g_warm = photocraft_algo::camera_raw::white_balance_gains(temp_warm, tint_warm);
-    let out = [0.55 * g_warm[0], 0.42 * g_warm[1], 0.30 * g_warm[2]];
-    assert!((out[0] - out[2]).abs() < 0.02, "R/B must equalize: {out:?}");
-    assert!((out[1] - out[0]).abs() < 0.02, "G must match R/B average: {out:?}");
-
-    // Green cast (excess green) must yield positive tint (toward magenta).
-    let (temp_g, tint_g) = compute_wb_from_rgb([0.32, 0.44, 0.32]).expect("valid green cast sample");
-    assert!(temp_g.abs() < 1.0, "neutral R/B needs ~0 temp: {temp_g}");
-    assert!(tint_g > 30.0 && tint_g <= 100.0, "expected magenta shift, got tint={tint_g}");
-
-    // Extreme values stay safely clamped to [-100, 100], and black rejects cleanly.
-    let (tc, tnc) = compute_wb_from_rgb([0.95, 0.02, 0.02]).expect("extreme sample still clamps");
-    assert!((-100.0..=100.0).contains(&tc) && (-100.0..=100.0).contains(&tnc));
-    assert!(compute_wb_from_rgb([0.0, 0.0, 0.0]).is_none());
-}
-
-#[test]
-fn acr_split_view_and_before_after_toggle() {
-    use super::acr_workspace::SplitRaster;
-    use craft::ui::canvas::{PixelRect, RasterSource};
-
-    let (mut app, dng) = raw_app();
-    let ctx = app.ctx().clone();
-    app.open_bytes("IMG_0001.dng", &dng).unwrap();
-    let raw = take_queued(&mut app).unwrap();
-    open_raw(&mut app, &ctx, raw).unwrap();
-    settle(&mut app);
-
-    let after = develop(&mut app, &ctx, json!({"ui": {"set": {"exposure": 1.2}}}));
-    let rev = after["previewRevision"].as_u64().unwrap();
-
-    // Toggling Before/After must not queue a new preview develop.
-    let before = develop(&mut app, &ctx, json!({"ui": {"before": true}}));
-    assert_eq!(before["before"], true);
-    assert_eq!(before["histogram"]["source"], "before");
-    assert_eq!(before["previewRevision"], rev);
-
-    // SplitRaster outputs before pixels strictly to the left of split_x and after pixels at/right of split_x.
-    let src = session(&app).source.clone();
-    let split_x = (src.full_w as i32) / 2;
-    let split = SplitRaster::new(src.before(), src.after(), split_x);
-    let size = split.size();
-    let w = size.width as usize;
-    let h = 1usize;
-    let region = PixelRect::new(0, (src.full_h as i32) / 2, size.width as i32, (src.full_h as i32) / 2 + 1);
-    let mut split_img = egui::ColorImage::new([w, h], vec![egui::Color32::TRANSPARENT; w]);
-    let mut before_img = egui::ColorImage::new([w, h], vec![egui::Color32::TRANSPARENT; w]);
-    let mut after_img = egui::ColorImage::new([w, h], vec![egui::Color32::TRANSPARENT; w]);
-    split.read(region, 1, &mut split_img);
-    src.before().read(region, 1, &mut before_img);
-    src.after().read(region, 1, &mut after_img);
-
-    let left_ix = (split_x as usize).saturating_sub(2);
-    let right_ix = (split_x as usize + 2).min(w - 1);
-    assert_eq!(split_img.pixels[left_ix], before_img.pixels[left_ix], "left of split shows Before");
-    assert_eq!(split_img.pixels[right_ix], after_img.pixels[right_ix], "right of split shows After");
-    assert_ne!(before_img.pixels[right_ix], after_img.pixels[right_ix], "exposure +1.2 visibly alters After");
-}
-
-#[test]
-fn acr_per_section_reset_and_undo_history() {
-    let (mut app, dng) = raw_app();
-    let ctx = app.ctx().clone();
-    app.open_bytes("IMG_0001.dng", &dng).unwrap();
-    let raw = take_queued(&mut app).unwrap();
-    open_raw(&mut app, &ctx, raw).unwrap();
-    settle(&mut app);
-
-    menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"exposure": 0.75}}})).unwrap().unwrap();
-    menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"hslSat": [0, 25, 0, 0, 0, 0, 0, 0]}}})).unwrap().unwrap();
-    assert_eq!(shown(&app).exposure, 0.75);
-    assert_eq!(shown(&app).hsl_sat[1], 25.0);
-
-    // Resetting Color Mixer only clears HSL arrays while preserving Basic exposure.
-    menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"hslSat": [0, 0, 0, 0, 0, 0, 0, 0]}}})).unwrap().unwrap();
-    assert_eq!(shown(&app).exposure, 0.75);
-    assert_eq!(shown(&app).hsl_sat[1], 0.0);
-
-    // Undo restores Color Mixer orange saturation while preserving exposure.
-    menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"undo": true}})).unwrap().unwrap();
-    assert_eq!(shown(&app).exposure, 0.75);
-    assert_eq!(shown(&app).hsl_sat[1], 25.0);
-
-    // Undo once more reverts the Color Mixer change while still keeping exposure.
-    menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"undo": true}})).unwrap().unwrap();
-    assert_eq!(shown(&app).exposure, 0.75);
-    assert_eq!(shown(&app).hsl_sat[1], 0.0);
-
-    // Undo once more clears exposure back to 0.
-    menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"undo": true}})).unwrap().unwrap();
-    assert_eq!(shown(&app).exposure, 0.0);
-    assert_eq!(shown(&app).hsl_sat[1], 0.0);
-
-    // Redo restores both edit steps cleanly.
-    menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"redo": true}})).unwrap().unwrap();
-    menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"redo": true}})).unwrap().unwrap();
-    assert_eq!(shown(&app).exposure, 0.75);
-    assert_eq!(shown(&app).hsl_sat[1], 25.0);
-}
-
-#[test]
-#[ignore = "Manual visual snapshot generator (writes PNG to F:\\spektra-ui-preview)"]
-fn dump_raw_develop_preview() {
-    use crate::app::framework::BuildApp;
-
-    fn spektra_preview_theme() -> crate::theme::AppTheme {
-        if let Some(def) = crate::theme::spektra_theme_def() {
-            let appearance = craft::theme::Appearance {
-                mode: craft::theme::ramp::Mode::Dark,
-                contrast: craft::theme::Contrast::Standard,
-                size: craft::theme::Size::Compact,
-                text_size: craft::theme::TextSize::Small,
-                reduced_motion: false,
-            };
-            let resolved = craft::theme::resolve(&def, appearance, None);
-            crate::theme::AppTheme::resolved(def, true, &resolved)
-        } else {
-            crate::theme::AppTheme::studio()
-        }
-    }
-
-    let preview_dir = std::path::PathBuf::from(r"F:\spektra-ui-preview");
-    let _ = std::fs::create_dir_all(&preview_dir);
-
-    let theme = spektra_preview_theme();
-    let theme_for_raw = theme.clone();
-    let (mut app, dng) = raw_app();
-    // Strictly read-only: never write sidecars or touch user directories.
-    app.services.write = None;
-    app.session.prefs.edit(|p| {
-        p.interface.language = "zh-hans".into();
-        p.raw_defaults.write_xmp_sidecars = false;
-    });
-    app.ui.theme = theme.clone();
-
-    let mut h = egui_kittest::Harness::builder()
-        .allow_missing_glyphs()
-        .with_size(egui::vec2(1440.0, 900.0))
-        .build_app(
-            move |ui, app| {
-                app.ui.theme = theme_for_raw.clone();
-                crate::i18n::sync_context(ui.ctx(), "zh-hans");
-                crate::dialogs::run(app, ui);
-            },
-            app,
-        );
-
-    let ctx = h.ctx.clone();
-    PhotocraftApp::setup_context(&ctx, theme);
-    crate::i18n::sync_context(&ctx, "zh-hans");
-    ctx.set_embed_viewports(false);
-
-    let nef_path = std::path::PathBuf::from(r"G:\Work\个人作品\大门踩点\DSC_9042.NEF");
-    {
-        let app_mut = h.state_mut();
-        if let Ok(bytes) = std::fs::read(&nef_path) {
-            app_mut.open_file(&nef_path.to_string_lossy(), &bytes).unwrap();
-        } else {
-            app_mut.open_bytes("IMG_0001.dng", &dng).unwrap();
-        }
-        let raw = take_queued(app_mut).unwrap();
-        open_raw(app_mut, &ctx, raw).unwrap();
-    }
-
-    for _ in 0..100 {
-        h.step();
-        let _ = craft::ui::runtime::pending::finish_jobs(&h.ctx, std::time::Duration::from_secs(30));
-        let state = describe(h.state());
-        if !state["previewPending"].as_bool().unwrap_or(true) && !state["histogram"].is_null() {
-            h.step();
-            break;
-        }
-    }
-
-    assert!(h.state().framework.dialogs.canvas().is_some());
-    assert!(!h.ctx.embed_viewports());
-
-    let opts = egui_kittest::SnapshotOptions::default().output_path(&preview_dir);
-    let _ = h.try_snapshot_options("raw_develop_acr_basic_zh", &opts);
-
-    // Switch to Split comparison + Color Grading wheels visible to visually inspect both.
-    if let Some(hosted) = hosted_mut(h.state_mut()) {
-        hosted.workspace_mut().set_view_mode_for_test(super::acr_workspace::ViewMode::Split, 0.52);
-    }
-    super::acr_widgets::set_section_open(&h.ctx, "basic", false);
-    super::acr_widgets::set_section_open(&h.ctx, "grading", true);
-    for _ in 0..3 {
-        h.step();
-    }
-    let _ = h.try_snapshot_options("raw_develop_acr_split_zh", &opts);
-}

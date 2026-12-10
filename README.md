@@ -1,7 +1,7 @@
 # PhotoCraft-Spektrafilm
 
 > **定制整合版 · Custom Combined Edition** (`custom-combined`)
-> 基于最新上游 **[storytold/photocraft](https://github.com/storytold/photocraft)**（`v0.24.3`，`618d1b938`），源码级集成 **SpektraFilm 光谱胶片暗房工作台**（`crates/spektra-core` + SpektraLab 三栏暗房 UI）、**Photoshop ACR 风格 RAW 显影工作台**、**PR #4811 Content Edges 内容边缘吸附补丁**，并补全 **简体中文 (`zh-hans`) 全量汉化**（`2322/2322`，100.00% 覆盖）。
+> 基于最新上游 **[storytold/photocraft](https://github.com/storytold/photocraft)**（`v0.24.5`，`3100335c5cfe`），源码级集成 **SpektraFilm 光谱胶片暗房工作台**（`crates/spektra-core` + SpektraLab 三栏暗房 UI）、**Photoshop ACR 风格 RAW 显影工作台**、**PR #4811 Content Edges 内容边缘吸附补丁**，并补全 **简体中文 (`zh-hans`) 全量汉化**（`3921/3921`，100.00% 覆盖）。
 
 - **License / 许可证**：由于静态集成了 GPL-3.0-or-later 的 `crates/spektra-core/` 与衍生自 [SpektraLab](https://github.com/JamesQiu2005/SpektraLab) 的暗房 UI/胶片盒封面，**本整合仓库及所有二进制分发产物整体依据 [GPL-3.0-or-later](LICENSE-GPLv3) 发布**（PhotoCraft 原有代码保留其 [MIT](LICENSE-MIT) / [Apache-2.0](LICENSE-APACHE) 许可声明，光谱 profile 数据遵循 CC BY-SA 4.0；完整声明见 [NOTICE](NOTICE)、[ATTRIBUTION.md](ATTRIBUTION.md) 与 [packaging/spektra/GPL-COMPLIANCE.md](packaging/spektra/GPL-COMPLIANCE.md)）。
 - **Upstream Credits / 上游致谢**：
